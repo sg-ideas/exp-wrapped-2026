@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-96iMTicQUeA4yftCq3/KP0inQgxqzQbgEHZWqWTmxxY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-o5fkp2ghubS8LadnT4Zx6x1CLYPRc9VK8SAosee54Js='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -377,6 +377,12 @@ button::before{content:"";position:absolute;inset:0;border-radius:inherit;backgr
  .final-scene .tile{min-height:58px;padding-block:4px}
  .final-scene .rank-title{font-size:min(12vw,6.4vh)}
 }
+#stage .method-link{background:none;border:0;color:#fff5d6;font:600 13px "DM Sans",sans-serif;min-height:40px;margin:-8px 0;text-shadow:0 1px 4px #221437;cursor:pointer}
+.method-dialog{margin:auto;width:min(90vw,370px);max-height:85dvh;overflow:auto;padding:24px;background:#221437;color:#fff5d6;border:1px solid #fff5d655;border-radius:24px;text-align:left;pointer-events:auto}
+.method-dialog p{font:400 15px/1.45 "DM Sans",sans-serif;margin:14px 0}
+.method-dialog::backdrop{background:#100820aa}
+@media(min-height:560px){.final-scene .share{margin-top:clamp(16px,4vh,40px)}}
+@media(max-height:450px){.final-scene .share{margin-top:5px}.final-scene{gap:2px}}
 </style>
 </head>
 <body>
@@ -781,7 +787,16 @@ function renderCover(){
  let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="Your booking email";input.setAttribute("aria-label","Booking email");
  let submit=E("button","primary","See my Wrapped");submit.type="submit";submit.append($("next").querySelector("svg").cloneNode(true));
  let notice=E("p","notice","");notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");
- form.append(input,submit,notice);s.append(form);
+ const info=E("button","method-link","ⓘ How we calculated this");
+ info.type="button";info.setAttribute("aria-haspopup","dialog");
+ const dialog=E("dialog","method-dialog"),headingInfo=E("h2","","How we calculated this"),close=E("button","primary","Close");
+ headingInfo.id="method-title";dialog.setAttribute("aria-labelledby",headingInfo.id);
+ dialog.append(headingInfo,
+  E("p","","We count approved bookings. We can’t verify who attended."),
+  E("p","","Distance, elevation gain and time are estimates from available route data. We estimate steps using a 75 cm step length."),
+  E("p","","The map shows straight-line distances from London. Your actual journey may have been longer or shorter."),close);
+ info.onclick=()=>dialog.showModal();close.onclick=()=>dialog.close();
+ form.append(input,submit,notice,info);s.append(form,dialog);
  let footer=E("a","link-plain","See the community Wrapped");footer.href="https://expscty.co/wrapped";footer.rel="noopener noreferrer";footer.target="_blank";s.append(footer);
  form.addEventListener("submit",async ev=>{
   ev.preventDefault();if(loading)return;
@@ -850,13 +865,13 @@ const lineFor={
  time:n=>n>=24?"A full day’s worth of trail time. Time well spent.":n>=12?"Half a day or more out on the trails. Not bad at all.":n>=6?"A good stretch away from the group chat.":"A few hours outside can change the whole day.",
  map:(n,km)=>km>=200?"The day trip turned into an expedition.":n>=3?"New places, new faces, same muddy boots.":km>=100?"That’s a pretty committed day trip.":"Local adventures still count as adventures.",
  laax:a=>a.length>=4?"The Alps got the full version of you.":a.includes("Via Ferrata")?"You took the scenic route all the way up.":a.includes("White water rafting")?"You did more than hike the mountains. You rode the river.":a.includes("High ropes course")?"The views hit different when you’re up in the trees.":a.includes("Trail running")?"An early run in the Alps. Worth waking up for.":a.includes("Morning yoga")?"Finding your balance, Alpine edition.":a.includes("Spa session")?"A well-earned reset in the mountains.":"What a way to spend a few days in the Alps.",
- final:n=>n>=5?"You made the outdoors your regular thing. See you in 2027.":n>=3?"Look at the memories you made. Same time next year?":n===2?"Two adventures down. Here’s to more in 2027.":n===1?"One adventure can be the start of something bigger.":"The Alps were just the beginning."
+ final:()=>["Less scrolling. More exploring.","You went the distance. Literally.","The outdoors looks good on you."][Math.floor(Math.random()*3)]
 };
 function estimatedSteps(km){return Math.round(km*1000/0.75);}
 function storyImageStats(d){const r=[[String(d.hikes_booked),d.hikes_booked===1?"HIKE":"HIKES"]];if(available(d.distance_km))r.push([fmt(d.distance_km)+" KM","EST. ROUTE DISTANCE"]);if(available(d.ascent_m))r.push([fmt(d.ascent_m)+" M","EST. ELEVATION GAIN"]);if(available(d.duration_minutes))r.push([fmt(Math.round(d.duration_minutes/6)/10)+" HRS","EST. ROUTE TIME"]);if(d.night_hikes>0)r.push([String(d.night_hikes),d.night_hikes===1?"NIGHT HIKE":"NIGHT HIKES"]);if(Array.isArray(d.laax_activities)&&d.laax_activities.length)r.push([String(d.laax_activities.length),"LAAX ACTIVITIES"]);return r.slice(0,6);}
 function storyBackdrop(g,W,H){const t=themes[9],r=rand(76126),grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,t[0]);grad.addColorStop(.68,t[1]);grad.addColorStop(1,t[6]);g.fillStyle=grad;g.fillRect(0,0,W,H);g.fillStyle=t[2];g.beginPath();g.arc(W*.75,H*.80,W*.18,0,Math.PI*2);g.fill();for(let j=0;j<4;j++){g.beginPath();g.moveTo(0,H);let last=H*(.82+j*.045);for(let i=0;i<=32;i++){const x=W*i/32;let y=H*(.85+j*.05)-r()*H*.092;y=y*.7+last*.3;g.lineTo(x,y);last=y;}g.lineTo(W,H);g.closePath();g.fillStyle=t[3+j];g.fill();}for(let i=0;i<16000;i++){g.fillStyle=r()>.5?"rgba(255,255,255,.035)":"rgba(0,0,0,.035)";g.fillRect(r()*W,r()*H,2,2);}}
 function rounded(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
-async function createStoryImage(data,isExample){
+async function createStoryImage(data,isExample,closing=lineFor.final()){
  try{await Promise.race([Promise.all([document.fonts.load('700 130px "Barlow Condensed"'),document.fonts.load('700 30px "DM Sans"')]),new Promise(resolve=>setTimeout(resolve,1800))]);}catch{}
  const c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d"),rank=rankOf(data.hikes_booked),accent=rank?.color||"#d9ff83",ink="#f1ffcf";storyBackdrop(g,1080,1920);g.textAlign="center";g.textBaseline="middle";
  // Requested organic Story margins: no essential content before y=250 or after y=1620.
@@ -876,23 +891,24 @@ async function createStoryImage(data,isExample){
    small(rows[i][1],x+w/2,y+131,24,accent);
   }
  }
- const words=lineFor.final(data.hikes_booked).split(" ");let lines=[],cur="";g.font='700 35px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>880){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);
+ const words=closing.split(" ");let lines=[],cur="";g.font='700 35px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>880){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);
  const lineY=top+usedRows*(ht+gapY)+16;
  // The illustration stays unchanged; a restrained dark text halo keeps the sign-off and copy legible over the bright moon.
  function legible(str,x,y,size,font,max=920){g.save();do{g.font='700 '+size+'px "'+font+'", Arial, sans-serif';if(g.measureText(str).width<=max||size<=20)break;size--;}while(true);g.lineJoin="round";g.strokeStyle="#102d37d9";g.lineWidth=Math.max(2,size*.065);g.shadowColor="#102d37c9";g.shadowBlur=5;g.strokeText(str,x,y);g.shadowBlur=0;g.fillStyle=ink;g.fillText(str,x,y);g.restore();}
  lines.forEach((l,i)=>legible(l,540,lineY+i*44,35,"DM Sans",880));
- legible(isExample?"EXAMPLE · FICTIONAL DATA":"BOOKING-BASED ESTIMATES · ATTENDANCE NOT VERIFIED",540,1430,23,"DM Sans");
+ if(isExample)legible("EXAMPLE · FICTIONAL DATA",540,1430,23,"DM Sans");
  legible("SEE YOU IN 2027!",540,1510,68,"Barlow Condensed");legible("@exp.scty",540,1570,35,"DM Sans");
  return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Image export failed")),"image/png"));
 }
 
-function setupShare(s){
+function setupShare(s,closing){
  const data=stats,isExample=example,share=E("div","share"),btn=E("button","primary","Share Story"),dl=E("button","primary share-secondary","Download image"),again=E("button","primary share-secondary","Start again"),notice=E("p","share-status","");btn.type=dl.type=again.type="button";btn.disabled=dl.disabled=true;notice.setAttribute("aria-live","polite");share.append(btn,dl,again);s.append(share,notice);let blob=null,file=null;
- createStoryImage(data,isExample).then(b=>{if(!s.isConnected)return;blob=b;file=new File([b],"EXP-Your-Wrapped-2026.png",{type:"image/png"});btn.disabled=dl.disabled=false;if(!navigator.canShare?.({files:[file]}))btn.textContent="Share image";}).catch(()=>{if(s.isConnected)notice.textContent="Couldn’t create the image. Try starting again.";});
+ createStoryImage(data,isExample,closing).then(b=>{if(!s.isConnected)return;blob=b;file=new File([b],"EXP-Your-Wrapped-2026.png",{type:"image/png"});btn.disabled=dl.disabled=false;if(!navigator.canShare?.({files:[file]}))btn.textContent="Share image";}).catch(()=>{if(s.isConnected)notice.textContent="Couldn’t create the image. Try starting again.";});
  function download(){if(!blob)return;const url=URL.createObjectURL(blob),a=E("a","");a.href=url;a.download="EXP-Your-Wrapped-2026.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notice.textContent="Story image ready to save.";}
  dl.addEventListener("click",download);btn.addEventListener("click",async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:"My EXP SCTY Wrapped",files:[file]});}else{download();notice.textContent="Image ready to save and share to Instagram Stories.";}}catch(err){if(err?.name!=="AbortError"){download();notice.textContent="Native sharing was unavailable. Save the image instead.";}}});again.addEventListener("click",reset);
 }
 function startStory(){
+ const closing=lineFor.final();
  slides=[];const add=(theme,draw)=>slides.push({theme,draw});const count=stats.hikes_booked,rank=rankOf(count),routes=(n,total,label)=>Number.isInteger(n)&&n<total?label+": "+n+" of "+total+" "+plural(total,"hike","hikes"):null;
  if(count>0)add(1,()=>{const s=putScene("rank-scene");text(s,"kicker",example?"Example profile · fictional data":"Your title for 2026");addBadge(s,rank);title(s,rank.title,"rank-title");metric(s,fmt(count),"");title(s,plural(count,"HIKE","HIKES"));banter(s,rank.line);});
  if(count>0&&available(stats.distance_km))add(2,()=>{const s=putScene();hero(s,"Estimated distance",fmt(stats.distance_km),"km","ON THE TRAIL",null,routes(stats.routes_with_distance,count,"Distance data"));banter(s,lineFor.distance(stats.distance_km));});
@@ -923,7 +939,7 @@ function startStory(){
    grid.append(tile);
   }
   s.append(grid);
-  banter(s,lineFor.final(count));text(s,"map-help","Booking-based estimates. Attendance not verified.");setupShare(s);});page=1;render();
+  banter(s,closing);setupShare(s,closing);});page=1;render();
 }
 function reset(){
  activeLookup?.abort();
@@ -957,7 +973,7 @@ main.addEventListener("click",event=>{
   step(event.clientX<innerWidth/2 ? -1 : 1);
 });
 $("leftTap").addEventListener("click",()=>step(-1));$("rightTap").addEventListener("click",()=>step(1));
-document.addEventListener("keydown",e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();step(1);}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="Escape"){reset();}});
+document.addEventListener("keydown",e=>{if(document.querySelector(".method-dialog[open]")||e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();step(1);}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="Escape"){reset();}});
 if(new URLSearchParams(location.search).get("preview")==="1"){
  example=true;
  stats=exampleStats;
