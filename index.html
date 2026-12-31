@@ -261,6 +261,20 @@ html,body{font-family:var(--body)}
  .story-focus .banter{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep the map and all sharing controls clear of the bottom navigation on short desktop screens. */
+@media(min-width:701px) and (min-height:701px){
+ .map-screen{margin-top:clamp(5px,1.2vh,16px);gap:6px}
+ .map-screen .display{font-size:clamp(54px,9vh,84px)}
+ .map-screen .metric{font-size:clamp(64px,11vh,104px)}
+ .map-screen .uk-atlas{height:min(28vh,290px)}
+ .map-screen .map-list{max-height:min(26vh,235px)}
+ .map-screen .legend{margin:2px 0 0}
+ .final-scene{margin-top:clamp(5px,1vh,12px);gap:5px}
+ .final-scene .rank-badge{width:clamp(76px,10.2vh,112px)}
+ .final-scene .rank-title{font-size:clamp(54px,8.8vh,98px)}
+ .final-scene .tile{min-height:clamp(56px,7.7vh,77px)}
+}
 </style>
 </head>
 <body>
