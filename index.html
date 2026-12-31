@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e46b46">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Your year outdoors with EXP SCTY. Discover your personal 2026 Wrapped.">
+<meta property="og:title" content="YOUR EXP SCTY 2026 WRAPPED">
+<meta property="og:description" content="Your year outdoors, wrapped.">
+<title>EXP SCTY · Your 2026 Wrapped</title>
+<style>
+:root{color-scheme:dark;--cream:#fff7d5;--ink:#221c3d;--muted:#f7e7c9;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#211632;color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+body{overscroll-behavior:none}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fffce8;outline-offset:4px}
+button:disabled{cursor:wait;opacity:.65}
+.stage{position:relative;min-height:100svh;height:100svh;max-height:100dvh;isolation:isolate;overflow:hidden;display:flex;flex-direction:column}
+#landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(31,16,45,.04) 0%,transparent 35%,transparent 59%,rgba(21,14,39,.18) 100%)}
+header{position:absolute;inset:0 0 auto;z-index:9;padding:calc(14px + var(--safe-top)) clamp(18px,4vw,70px) 0;display:flex;flex-direction:column;gap:16px}
+.progress{display:flex;gap:6px;align-items:center;height:5px}
+.segment{height:3px;background:rgba(255,247,213,.34);border-radius:20px;flex:1;transition:background .2s}
+.segment.active,.segment.past{background:#fff9d9}
+.brand-row{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(14px,2.1vw,20px);letter-spacing:-.08em;text-transform:uppercase}
+.mark{width:34px;height:23px;display:block;position:relative}
+.mark:before,.mark:after{content:"";position:absolute;background:var(--cream);height:100%;width:25px;clip-path:polygon(53% 0,100% 100%,75% 100%,52% 47%,23% 100%,0 100%)}
+.mark:before{left:0}.mark:after{left:11px;clip-path:polygon(51% 0,100% 100%,76% 100%,51% 47%,33% 76%,18% 52%)}
+.icon-btn{width:42px;height:42px;border:1px solid #fff7d590;background:#271a430b;border-radius:50%;display:grid;place-items:center;color:var(--cream);font-size:24px;line-height:1}
+#main{position:absolute;inset:calc(82px + var(--safe-top)) 20px calc(100px + var(--safe-bottom));z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.scene{width:min(100%,750px);max-height:100%;display:flex;align-items:center;flex-direction:column;gap:10px;animation:appear .48s cubic-bezier(.22,.8,.2,1) both;pointer-events:none}
+.scene input,.scene button,.scene a,.scene form{pointer-events:auto}
+.scene.cover{align-self:flex-start;margin-top:clamp(15px,5.5vh,64px);width:min(94%,720px)}
+.kicker{font-size:clamp(12px,1.65vw,15px);letter-spacing:.18em;font-weight:900;text-transform:uppercase;line-height:1.4;margin:0 0 2px}
+.display{font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-stretch:condensed;letter-spacing:-.035em;line-height:.91;text-transform:uppercase;font-weight:900;text-wrap:balance;margin:0;text-shadow:0 1px 1px #39204d1a}
+.cover-title{font-size:clamp(58px,min(12vw,15vh),155px);line-height:.88;margin:2px 0 12px}
+.metric{font-size:clamp(94px,min(23vw,24vh),210px);font-variant-numeric:tabular-nums;font-family:Impact,"Arial Narrow","Arial Black",sans-serif;line-height:.79;font-weight:900;letter-spacing:-.055em;text-shadow:0 2px 2px #39204d12;margin-top:8px}
+.metric .unit{font-size:.37em;letter-spacing:0;margin-left:.10em;font-family:Arial,Helvetica,sans-serif}
+.stat-label{font-size:clamp(36px,min(8.2vw,8.5vh),86px);margin-top:12px}
+.longest{font-size:clamp(38px,min(8vw,8vh),82px);max-width:700px;line-height:.97}
+.note{font-size:clamp(16px,2.2vw,21px);line-height:1.42;max-width:510px;margin:9px 0 0;font-weight:600;text-wrap:balance}
+.secondary{font-size:14px;line-height:1.5;color:rgba(255,247,213,.88);max-width:500px;margin:2px 0 0}
+.lookup-card{width:min(100%,440px);padding:22px;border-radius:26px;background:rgba(36,22,55,.87);border:1px solid rgba(255,247,213,.29);box-shadow:0 16px 45px #20122f45;backdrop-filter:blur(10px);display:flex;flex-direction:column;text-align:left;gap:13px;margin-top:10px}
+.lookup-card label{font-size:14px;font-weight:800;letter-spacing:.015em}
+.lookup-card input{width:100%;height:54px;border:1px solid #ffeecc6b;border-radius:13px;background:#fff8e9;color:#231835;padding:0 14px;font-size:16px;font-weight:600}
+.lookup-card input::placeholder{color:#6a6070}
+.primary{border:0;background:var(--cream);color:#241b36;border-radius:999px;padding:15px 24px;font-weight:900;line-height:1.2;min-height:48px;box-shadow:0 6px 18px #1f123329;white-space:nowrap}
+.primary:active{transform:scale(.98)}
+.lookup-card .primary{border-radius:13px}
+.look-intro{font-size:15px;margin:0 0 2px;line-height:1.45;color:#fff4d3}
+.disclaimer{font-size:12px;line-height:1.5;color:#f6d9d0;margin:0;text-align:center}
+.notice{font-size:13px;line-height:1.45;min-height:0;color:#ffe9a8;margin:0}
+.notice:empty{display:none}
+.demo-btn{border:0;background:none;color:var(--cream);text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:700;padding:4px 9px;justify-self:center;}
+.bottom{position:absolute;bottom:calc(22px + var(--safe-bottom));inset-inline:clamp(18px,4vw,70px);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;z-index:8;pointer-events:none}
+.bottom button,.bottom a{pointer-events:auto}
+#previous{justify-self:start;width:44px;height:44px;border:0;border-radius:22px;color:var(--cream);font-size:29px;background:transparent}
+#next{justify-self:center}
+.page-number{justify-self:end;font-size:13px;color:var(--cream);font-family:monospace;font-weight:700;white-space:nowrap}
+.tap-area{position:absolute;top:95px;bottom:82px;width:50%;z-index:1;cursor:pointer}
+.tap-area.left{left:0}.tap-area.right{right:0}
+.tap-area[hidden]{display:none}
+.story-focus{align-self:flex-start;margin-top:clamp(30px,6vh,72px)}
+.summary{width:min(100%,560px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.tile{border:1px solid #fff4d44d;background:#26174296;border-radius:14px;padding:14px 8px;color:var(--cream);min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tile b{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(29px,6vw,45px);line-height:1.05;letter-spacing:-.015em}
+.tile span{font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.share{margin-top:9px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share .primary{font-size:14px;padding:12px 18px}
+.link-plain{color:var(--cream);font-size:13px;text-decoration:underline;text-underline-offset:4px;pointer-events:auto;}
+.legend{display:flex;align-items:center;gap:6px;justify-content:center;max-width:500px;font-size:12px;color:rgba(255,247,213,.84);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+@keyframes appear{from{opacity:0;transform:translateY(11px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+ header{gap:12px;padding-left:18px;padding-right:18px}
+ .brand-row{min-height:34px}.icon-btn{height:36px;width:36px;font-size:20px}
+ #main{inset:calc(75px + var(--safe-top)) 16px calc(91px + var(--safe-bottom))}
+ .scene.cover{margin-top:clamp(18px,5.9vh,52px);width:100%}
+ .cover-title{font-size:clamp(60px,14.4vw,88px);margin-bottom:6px}
+ .lookup-card{margin-top:7px;padding:16px;gap:11px}
+ .scene{gap:8px}
+ .story-focus{margin-top:clamp(45px,9vh,86px)}
+ .metric{font-size:clamp(108px,28vw,160px)}
+ .note{font-size:16px;max-width:345px}
+ .stat-label{font-size:clamp(39px,10.5vw,57px)}
+ .longest{font-size:clamp(38px,10vw,59px)}
+ .bottom{bottom:calc(22px + var(--safe-bottom));inset-inline:17px}
+ .summary{gap:8px;margin-top:8px}
+ .tile{min-height:78px}
+}
+@media(max-height:700px){
+ .scene.cover{margin-top:10px}
+ .cover-title{font-size:clamp(45px,11vh,85px);margin-bottom:0}
+ .lookup-card{padding:13px;gap:9px;margin-top:1px}
+ .lookup-card input{height:47px}.lookup-card .primary{min-height:43px;padding:10px}
+ .story-focus{margin-top:22px}.metric{font-size:clamp(80px,23vh,170px)}
+ #main{inset:74px 14px 75px}
+ .stat-label{font-size:clamp(35px,8vh,62px)}
+ .summary{margin-top:3px;gap:6px}
+ .tile{min-height:62px;padding:7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<canvas id="landscape" aria-hidden="true"></canvas>
+<header>
+<div id="progress" class="progress" aria-label="Story progress"></div>
+<div class="brand-row"><div class="brand"><span class="mark" aria-hidden="true"></span>EXP SCTY</div><button class="icon-btn" id="restart" type="button" aria-label="Restart Wrapped" title="Restart">↻</button></div>
+</header>
+<main id="main"></main>
+<div class="tap-area left" id="leftTap" hidden aria-hidden="true"></div>
+<div class="tap-area right" id="rightTap" hidden aria-hidden="true"></div>
+<div class="bottom"><button id="previous" type="button" aria-label="Previous slide" hidden>‹</button><button id="next" class="primary" type="button" hidden>Next</button><span class="page-number" id="pageNumber">01 / 08</span></div>
+</div>
+<script>
+"use strict";
+const ENDPOINT="https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup";
+const PUBLIC_KEY="sb_publishable_PUja-hcxU-y8fMmazEsGmw_t6q5TgWx";
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:1});
+const plural=(n,one,many=one+"s")=>n===1?one:many;
+let page=0, stats=null, example=false, loading=false, slides=[];
+const exampleStats={status:"ok",year:2026,basis:"approved_booking_estimate",hikes_booked:4,ticket_places:6,routes_with_distance:3,distance_km:34.3,ascent_m:925,routes_with_ascent:3,duration_minutes:566,routes_with_duration:3,countries:1,night_hikes:1,longest_hike_name:"Explorers Hike: Hassocks to Lewes 📍",longest_hike_km:17.1};
+const canvas=$("landscape"),ctx=canvas.getContext("2d");
+let sceneTheme=0;
+function rand(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};}
+const themes=[
+ ["#d94d36","#faad5c","#ffef9d","#ad596c","#874569","#55305d","#251a42",false],
+ ["#242044","#9a5482","#ffe9a2","#c9709c","#915083","#5c3a6c","#271b46",true],
+ ["#ef713e","#fbc476","#ffedac","#ce7769","#9d526f","#6e4167","#2d2349",false],
+ ["#2a2c52","#8770a1","#ffeab0","#b879a5","#85528b","#4d3b74","#231c43",true],
+ ["#141b43","#57477c","#fcf1cd","#68588b","#4c3b70","#39305f","#201a3b",true],
+ ["#e46d57","#ffbc72","#fdf1ad","#b56a85","#884b78","#5c3670","#271d48",false],
+ ["#28214e","#ba6c7f","#ffe292","#c46b87","#8a4374","#57336a","#211933",true],
+ ["#d85c3d","#fca050","#fff1ac","#bb656e","#8f4b75","#57305e","#241a3d",false]
+];
+function mountain(rng,w,h,base,amp,colour,div=16){
+ ctx.beginPath();ctx.moveTo(0,h);let prev=base;
+ for(let i=0;i<=div;i++){let x=w*i/div;let y=base-(Math.pow(Math.abs(i/div-.48),.85)*amp*.42)-rng()*amp; if(i===0)prev=y;else y=y*.72+prev*.28;ctx.lineTo(x,y);prev=y;}
+ ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=colour;ctx.fill();
+}
+function drawTree(x,y,s,color){
+ ctx.fillStyle=color;
+ ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x-s*.16,y-s*.43);ctx.lineTo(x-s*.07,y-s*.46);ctx.lineTo(x-s*.24,y-s*.13);ctx.lineTo(x-s*.10,y-s*.19);ctx.lineTo(x-s*.30,y);ctx.lineTo(x+s*.29,y);ctx.lineTo(x+s*.09,y-s*.19);ctx.lineTo(x+s*.24,y-s*.14);ctx.lineTo(x+s*.07,y-s*.47);ctx.lineTo(x+s*.16,y-s*.43);ctx.closePath();ctx.fill();
+}
+let grain=null;
+function noisePattern(){if(grain)return grain;let c=document.createElement("canvas");c.width=c.height=180;let g=c.getContext("2d");let data=g.createImageData(180,180),r=rand(7769);for(let i=0;i<data.data.length;i+=4){let v=Math.floor(r()*255);data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=26;}g.putImageData(data,0,0);grain=ctx.createPattern(c,"repeat");return grain;}
+function landscape(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ const t=themes[sceneTheme%themes.length],r=rand(1200+sceneTheme*39);const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,t[0]);sky.addColorStop(.62,t[1]);sky.addColorStop(1,t[1]);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ if(t[7]){for(let i=0;i<105;i++){let x=r()*w,y=r()*h*.68,rad=.4+r()*1.2;ctx.fillStyle="rgba(255,242,198,"+(.2+r()*.65)+")";ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();}}
+ const sunx=w*.5,suny=h*.73,sunRadius=Math.min(w*.22,h*.162,170);ctx.fillStyle=t[2];ctx.beginPath();ctx.arc(sunx,suny,sunRadius,0,Math.PI*2);ctx.fill();
+ if(sceneTheme!==4){for(let i=0;i<6;i++){const x=w*(.10+r()*.79),y=h*(.42+r()*.15),s=7+r()*8;ctx.strokeStyle="rgba(38,26,65,.82)";ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(x-s,y);ctx.quadraticCurveTo(x-s*.3,y-s*.5,x,y+1);ctx.quadraticCurveTo(x+s*.3,y-s*.5,x+s,y);ctx.stroke();}}
+ mountain(r,w,h,h*.82,h*.17,t[3],22); mountain(r,w,h,h*.89,h*.165,t[4],25);mountain(r,w,h,h*.945,h*.155,t[5],30);mountain(r,w,h,h*1.04,h*.18,t[6],35);
+ ctx.beginPath();ctx.moveTo(w*.51,h*.805);ctx.bezierCurveTo(w*.74,h*.84,w*.36,h*.86,w*.65,h*.91);ctx.bezierCurveTo(w*.83,h*.955,w*.83,h*.99,w*.88,h);ctx.lineTo(w*.51,h);ctx.bezierCurveTo(w*.61,h*.96,w*.57,h*.949,w*.42,h*.906);ctx.bezierCurveTo(w*.20,h*.85,w*.69,h*.838,w*.51,h*.805);ctx.closePath();const path=ctx.createLinearGradient(0,h*.795,0,h);path.addColorStop(0,"#efd190aa");path.addColorStop(1,"#ffc36c");ctx.fillStyle=path;ctx.fill();
+ for(let i=0;i<Math.max(40,w/9);i++){let x=r()*w,edge=Math.abs(x/w-.5)*2;if(edge<.42&&r()>.06)continue;let y=h*(.91+(.08*r())),size=h*(.025+r()*.105)*(.55+edge*.8);drawTree(x,y,size,t[6]);}
+ ctx.save();ctx.globalAlpha=.44;ctx.fillStyle=noisePattern();ctx.fillRect(0,0,w,h);ctx.restore();
+}
+let resizeTick;window.addEventListener("resize",()=>{clearTimeout(resizeTick);resizeTick=setTimeout(landscape,60);});
+const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;};
+const main=$("main");
+function putScene(cls="story-focus"){const s=E("section","scene "+cls);main.replaceChildren(s);return s;}
+function text(s,cls,str,tag="p"){s.append(E(tag,cls,str));}
+function title(s,val,cls="stat-label"){text(s,"display "+cls,val,"h1");}
+function metric(s,val,unit){let m=E("div","metric",val);if(unit)m.append(E("span","unit",unit));s.append(m);}
+function hero(s,kicker,val,unit,label,note,secondary){
+ text(s,"kicker",kicker);metric(s,val,unit);title(s,label);if(note)text(s,"note",note);if(secondary)text(s,"secondary",secondary);
+}
+function cleanEvent(str){return String(str||"").replace(/^(Explorers Club|The Explorers|Explorers Hike|EXP|EXP World 26):\s*/i,"").replace(/📍/g,"").trim();}
+function available(n){return typeof n==="number"&&Number.isFinite(n);}
+function profileValid(s){return s&&s.status==="ok"&&s.year===2026&&Number.isInteger(s.hikes_booked)&&s.hikes_booked>0&&s.hikes_booked<=18&&Number.isInteger(s.routes_with_distance)&&s.routes_with_distance>=0;}
+function renderCover(){
+ let s=putScene("cover");
+ text(s,"kicker","Your year outdoors, wrapped");
+ title(s,"YOUR 2026 WRAPPED","cover-title");
+ let form=E("form","lookup-card");form.setAttribute("aria-label","Find my Wrapped");form.autocomplete="off";
+ let intro=E("p","look-intro","Enter the email address you used to book your EXP hikes.");
+ let label=E("label","", "Booking email");label.htmlFor="email";
+ let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="you@example.com";
+ let submit=E("button","primary","See my Wrapped");submit.type="submit";
+ let notice=E("p","notice","");notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");
+ let demo=E("button","demo-btn","Preview an example");demo.type="button";
+ let disclaimer=E("p","disclaimer","We show summary booking statistics only. Use your own email address.");
+ form.append(intro,label,input,submit,notice,demo,disclaimer);s.append(form);
+ let footer=E("a","link-plain","See the community Wrapped");footer.href="https://expscty.co/wrapped";footer.rel="noopener noreferrer";footer.target="_blank";s.append(footer);
+ demo.addEventListener("click",()=>{if(!loading){example=true;stats=exampleStats;startStory();}});
+ form.addEventListener("submit",async ev=>{
+  ev.preventDefault();if(loading)return;
+  const email=input.value.trim();if(!email)return;loading=true;submit.disabled=true;demo.disabled=true;submit.textContent="Finding your year…";notice.textContent="";
+  try{
+    let res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({email}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(12000)});
+    let data=await res.json();
+    if(data.status==="ok"&&profileValid(data)){input.value="";stats=data;example=false;startStory();}
+    else if(data.status==="not_found")notice.textContent="We couldn't find an approved hiking booking with that address. Try the email you used on Luma.";
+    else if(data.status==="throttled")notice.textContent="Too many attempts. Please try again in a few minutes.";
+    else if(data.status==="invalid")notice.textContent="Please check the email address and try again.";
+    else notice.textContent="Wrapped is temporarily unavailable. Please try again shortly.";
+  }catch{notice.textContent="We couldn't connect to Wrapped. Please try again shortly.";}
+  finally{loading=false;submit.disabled=false;demo.disabled=false;submit.textContent="See my Wrapped";}
+ });
+}
+function startStory(){slides=[
+ ()=>{const s=putScene();hero(s,example?"Example profile · fictional data":"Your year on foot",fmt(stats.hikes_booked),"",plural(stats.hikes_booked,"HIKE","HIKES")+" BOOKED", "You made time for the outdoors in 2026.", "Different dates count separately. Extra ticket places don't add to your hiking count.");},
+ ()=>{const s=putScene();if(available(stats.distance_km))hero(s,"Your distance",fmt(stats.distance_km),"km","ON THE TRAIL","An estimated distance from your "+stats.routes_with_distance+" matched "+plural(stats.routes_with_distance,"route")+".",stats.routes_with_distance<stats.hikes_booked?"Route data is missing for "+(stats.hikes_booked-stats.routes_with_distance)+" of your booked hikes.":"Based on mapped route lengths, not recorded individual distance.");else{text(s,"kicker","Your distance");title(s,"EVERY STEP COUNTS");text(s,"note","We don't have exact route distances for your booked hikes yet.");}},
+ ()=>{const s=putScene();if(available(stats.ascent_m))hero(s,"Up we go",fmt(stats.ascent_m),"m","ELEVATION GAIN","Estimated ascent from "+stats.routes_with_ascent+" mapped "+plural(stats.routes_with_ascent,"route")+".","Not a recording of your actual ascent.");else{text(s,"kicker","Elevation gain");title(s,"THE ONLY WAY IS UP");text(s,"note","Your booked routes don't have verified ascent figures yet.");}},
+ ()=>{const s=putScene();if(stats.night_hikes>0)hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES"),"A different way to experience the outdoors.","Booked night hikes only.");else{text(s,"kicker","After dark");title(s,"DAYLIGHT ADVENTURER");text(s,"note","No night hikes appear in your 2026 bookings. Here's to new experiences in 2027.");}},
+ ()=>{const s=putScene();text(s,"kicker","Your longest mapped hike");if(available(stats.longest_hike_km)){title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");text(s,"note","The longest mapped route among your booked hikes.");}else{title(s,"A YEAR OF MEMORIES");text(s,"note","We don't have a matched route to identify your longest hike yet.");}},
+ ()=>{const s=putScene();if(available(stats.duration_minutes)){let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Time outside",fmt(hrs),"hrs","ON THE TRAILS","Estimated route time across "+stats.routes_with_duration+" matched "+plural(stats.routes_with_duration,"route")+".","Route estimates, not your personal moving time.");}else{text(s,"kicker","Time outside");title(s,"TIME WELL SPENT");text(s,"note","We don't have route-time estimates for your booked hikes yet.");}},
+ ()=>{const s=putScene();text(s,"kicker",example?"Example profile · fictional data":"That's your year");title(s,"SEE YOU OUT THERE","stat-label");const grid=E("div","summary");for(const [v,l] of [[stats.hikes_booked,"Hikes booked"],[available(stats.distance_km)?fmt(stats.distance_km)+" km":"Not available","Estimated route distance"],[available(stats.ascent_m)?fmt(stats.ascent_m)+" m":"Not available","Estimated ascent"],[stats.ticket_places,"Approved ticket places"]]){const tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);text(s,"secondary","Booking-based summary. Individual attendance and route completion are not verified.");
+ const share=E("div","share");let btn=E("button","primary","Share my summary");btn.type="button";btn.addEventListener("click",async()=>{let message="My EXP SCTY 2026 Wrapped: "+stats.hikes_booked+" "+plural(stats.hikes_booked,"hike")+" booked"+(available(stats.distance_km)?", an estimated "+fmt(stats.distance_km)+" km of mapped routes":"")+". See you out there in 2027!";try{if(navigator.share){await navigator.share({title:"EXP SCTY 2026 Wrapped",text:message,url:location.origin+location.pathname});}else if(navigator.clipboard){await navigator.clipboard.writeText(message+" "+location.origin+location.pathname);btn.textContent="Copied!";}}catch{}});
+ let again=E("button","primary","Start again");again.type="button";again.addEventListener("click",reset);share.append(btn,again);s.append(share);}
+];page=1;render();}
+function reset(){stats=null;slides=[];page=0;example=false;render();}
+function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
+function render(){
+ sceneTheme=page;landscape();
+ $("progress").replaceChildren(...Array.from({length:8},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
+ $("pageNumber").textContent=String(page+1).padStart(2,"0")+" / 08";
+ $("previous").hidden=page===0;
+ $("next").hidden=page===0||page===slides.length;
+ $("leftTap").hidden=page===0;$("rightTap").hidden=page===0;
+ if(page===0)renderCover();else if(slides[page-1])slides[page-1]();
+}
+$("restart").addEventListener("click",reset);$("previous").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
+$("leftTap").addEventListener("click",()=>step(-1));$("rightTap").addEventListener("click",()=>step(1));
+document.addEventListener("keydown",e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLButtonElement)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();step(1);}else if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="Escape"){reset();}});
+render();
+</script>
+</body>
+</html>
