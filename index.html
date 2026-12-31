@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-HQAKc1zj9ZKc1eUxsvQwJSKv4JcqJHe6URlsMLwpFFY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-rMCYY44WQEEbqQutENDMVFclD30XlzqyAhm3seXg4K4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -226,7 +226,7 @@ html,body{font-family:var(--body)}
 .final-scene .tile b{font-size:clamp(29px,5.4vw,45px)}
 .final-scene .tile span{font-size:11px;line-height:1.2}
 .final-scene .banter{margin:0}
-.final-scene .share{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 0}
+.final-scene .share{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(12px,2.6vh,26px) 0 0}
 .final-scene .share .primary{padding:13px 18px;min-height:43px;white-space:normal}
 .final-scene .share-secondary{background:#183d4ac9;color:var(--cream);border:1px solid #e7ffd76b}
 .share-status{font-size:11px;margin:0;min-height:14px;color:var(--cream);line-height:1.35}
@@ -307,7 +307,7 @@ html,body{font-family:var(--body)}
 }
 @media(max-height:700px){
  .final-scene .summary{gap:4px}
- .final-scene .share{gap:4px}
+ .final-scene .share{gap:4px;margin-top:9px}
  .final-scene .share .primary{padding:8px;font-size:12px}
  .map-screen .uk-atlas{height:24vh}
  .map-screen .map-list{max-height:58px}
@@ -352,6 +352,10 @@ html,body{font-family:var(--body)}
  #stage .scene.cover{max-height:none;padding-bottom:10px}
 }
 .steps .metric[data-wide="true"]{font-size:min(23vw,20vh,180px)}
+.final-scene .step-count{color:var(--accent);margin-top:2px}
+.final-scene .tile:has(.step-count){padding-block:3px}
+.final-scene .tile:has(.step-count) b{font-size:clamp(22px,3.6vh,36px)}
+@media(max-width:360px){.final-scene .tile:has(.step-count) span{font-size:9px;letter-spacing:0}.final-scene .tile:has(.step-count){padding-inline:2px}}
 </style>
 </head>
 <body>
@@ -598,7 +602,23 @@ function startStory(){
  if(count>0&&available(stats.duration_minutes))add(6,()=>{const s=putScene();let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Estimated route time",fmt(hrs),"hrs","ON THE TRAIL",null,routes(stats.routes_with_duration,count,"Time data"));banter(s,lineFor.time(hrs));});
  if(Array.isArray(stats.uk_destinations)&&stats.uk_destinations.some(x=>Object.hasOwn(DESTINATIONS,x.name)))add(7,()=>{drawUKMap(putScene("map-screen"));});
  if(Array.isArray(stats.laax_activities)&&stats.laax_activities.some(x=>Object.hasOwn(ACTIVITY_ICONS,x)))add(8,()=>{drawActivities(putScene("activities-screen"));});
- add(9,()=>{const s=putScene("final-scene");text(s,"kicker",example?"Example profile · fictional data":"Your 2026 Wrapped");addBadge(s,rank);title(s,rank?rank.title:"ALPINE ADVENTURES","rank-title");const grid=E("div","summary");for(const [v,l] of storyImageStats(stats)){let tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);banter(s,lineFor.final(count));text(s,"map-help","Booking-based estimates. Attendance not verified.");setupShare(s);});page=1;render();
+ add(9,()=>{const s=putScene("final-scene");text(s,"kicker",example?"Example profile · fictional data":"Your 2026 Wrapped");addBadge(s,rank);title(s,rank?rank.title:"ALPINE ADVENTURES","rank-title");
+  const grid=E("div","summary");
+  const rows=storyImageStats(stats);
+  const steps=available(stats.distance_km)?fmt(estimatedSteps(stats.distance_km)):null;
+  // Keep the three-row layout when both night hikes and LAAX are present.
+  const pairWithDistance=steps!==null&&rows.length===6;
+  if(steps!==null&&!pairWithDistance)rows.push([steps,"EST. STEPS"]);
+  for(const [value,label] of rows){
+   const tile=E("div","tile");
+   tile.append(E("b","",value),E("span","",label));
+   if(pairWithDistance&&label==="EST. ROUTE DISTANCE"){
+    tile.append(E("span","step-count",steps+" EST. STEPS"));
+   }
+   grid.append(tile);
+  }
+  s.append(grid);
+  banter(s,lineFor.final(count));text(s,"map-help","Booking-based estimates. Attendance not verified.");setupShare(s);});page=1;render();
 }
 function reset(){
  activeLookup?.abort();
