@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-lgwEjMXOHVWEtj+hy7MsbiZW0t1svU3IvSKuI93k3w8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-HQAKc1zj9ZKc1eUxsvQwJSKv4JcqJHe6URlsMLwpFFY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -351,6 +351,7 @@ html,body{font-family:var(--body)}
  #stage[data-theme="0"] #main{bottom:8px;overflow-y:auto;pointer-events:auto}
  #stage .scene.cover{max-height:none;padding-bottom:10px}
 }
+.steps .metric[data-wide="true"]{font-size:min(23vw,20vh,180px)}
 </style>
 </head>
 <body>
@@ -388,7 +389,8 @@ const themes=[
  ["#4e2537","#9a5e70","#ffe4cf","#bc8c87","#8b626b","#663c58","#412a40",false],
  ["#183f54","#458b99","#c4fff0","#71b1ae","#48838e","#2a5c70","#153e50",false],
  ["#715424","#b89443","#fff2b4","#d1b45c","#a2873c","#70582b","#46351d",false],
- ["#1d3e56","#67999e","#d4f8db","#87b8ad","#4e8e8a","#346d72","#244757",false]
+ ["#1d3e56","#67999e","#d4f8db","#87b8ad","#4e8e8a","#346d72","#244757",false],
+ ["#402052","#ad4871","#ffda91","#ec897b","#bf5169","#73365a","#361e43",false]
 ];
 let grain=null;
 function noisePattern(){if(grain)return grain;let c=document.createElement("canvas");c.width=c.height=180;let g=c.getContext("2d");let data=g.createImageData(180,180),r=rand(7769);for(let i=0;i<data.data.length;i+=4){let v=Math.floor(r()*255);data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=26;}g.putImageData(data,0,0);grain=ctx.createPattern(c,"repeat");return grain;}
@@ -541,6 +543,7 @@ const lineFor={
  laax:a=>a.length>=4?"The Alps got the full version of you.":a.includes("Via Ferrata")?"You took the scenic route all the way up.":a.includes("White water rafting")?"You did more than hike the mountains. You rode the river.":a.includes("High ropes course")?"The views hit different when you’re up in the trees.":a.includes("Trail running")?"An early run in the Alps. Worth waking up for.":a.includes("Morning yoga")?"Finding your balance, Alpine edition.":a.includes("Spa session")?"A well-earned reset in the mountains.":"What a way to spend a few days in the Alps.",
  final:n=>n>=5?"You made the outdoors your regular thing. See you in 2027.":n>=3?"Look at the memories you made. Same time next year?":n===2?"Two adventures down. Here’s to more in 2027.":n===1?"One adventure can be the start of something bigger.":"The Alps were just the beginning."
 };
+function estimatedSteps(km){return Math.round(km*1000/0.75);}
 function storyImageStats(d){const r=[[String(d.hikes_booked),d.hikes_booked===1?"HIKE":"HIKES"]];if(available(d.distance_km))r.push([fmt(d.distance_km)+" KM","EST. ROUTE DISTANCE"]);if(available(d.ascent_m))r.push([fmt(d.ascent_m)+" M","EST. ELEVATION GAIN"]);if(available(d.duration_minutes))r.push([fmt(Math.round(d.duration_minutes/6)/10)+" HRS","EST. ROUTE TIME"]);if(d.night_hikes>0)r.push([String(d.night_hikes),d.night_hikes===1?"NIGHT HIKE":"NIGHT HIKES"]);if(Array.isArray(d.laax_activities)&&d.laax_activities.length)r.push([String(d.laax_activities.length),"LAAX ACTIVITIES"]);return r.slice(0,6);}
 function storyBackdrop(g,W,H){const t=themes[9],r=rand(76126),grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,t[0]);grad.addColorStop(.68,t[1]);grad.addColorStop(1,t[6]);g.fillStyle=grad;g.fillRect(0,0,W,H);g.fillStyle=t[2];g.beginPath();g.arc(W*.75,H*.80,W*.18,0,Math.PI*2);g.fill();for(let j=0;j<4;j++){g.beginPath();g.moveTo(0,H);let last=H*(.82+j*.045);for(let i=0;i<=32;i++){const x=W*i/32;let y=H*(.85+j*.05)-r()*H*.092;y=y*.7+last*.3;g.lineTo(x,y);last=y;}g.lineTo(W,H);g.closePath();g.fillStyle=t[3+j];g.fill();}for(let i=0;i<16000;i++){g.fillStyle=r()>.5?"rgba(255,255,255,.035)":"rgba(0,0,0,.035)";g.fillRect(r()*W,r()*H,2,2);}}
 function rounded(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
@@ -555,7 +558,15 @@ async function createStoryImage(data,isExample){
  if(rank)badgeArtwork(g,rank,406,330,268);else display("LAAX",540,464,900,150,accent);
  display(rank?rank.title.toUpperCase():"ALPINE ADVENTURES",540,654,934,128,accent);
  const rows=storyImageStats(data),w=440,ht=175,gapX=28,gapY=22,usedRows=Math.ceil(rows.length/2),top=728+Math.round((3-usedRows)*42);
- for(let i=0;i<rows.length;i++){const row=Math.floor(i/2),col=i%2,x=rows.length%2&&i===rows.length-1?320:86+col*(w+gapX),y=top+row*(ht+gapY);rounded(g,x,y,w,ht,30);g.fillStyle="#183944ea";g.fill();g.strokeStyle="#f1ffcf55";g.lineWidth=2;g.stroke();display(rows[i][0],x+w/2,y+64,w-40,82);small(rows[i][1],x+w/2,y+131,24,accent);}
+ for(let i=0;i<rows.length;i++){const row=Math.floor(i/2),col=i%2,x=rows.length%2&&i===rows.length-1?320:86+col*(w+gapX),y=top+row*(ht+gapY);rounded(g,x,y,w,ht,30);g.fillStyle="#183944ea";g.fill();g.strokeStyle="#f1ffcf55";g.lineWidth=2;g.stroke();if(rows[i][1]==="EST. ROUTE DISTANCE"){
+   display(rows[i][0],x+w/2,y+44,w-40,68);
+   small(rows[i][1],x+w/2,y+94,22,accent);
+   small(fmt(estimatedSteps(data.distance_km))+" EST. STEPS",x+w/2,y+136,26);
+  }else{
+   display(rows[i][0],x+w/2,y+64,w-40,82);
+   small(rows[i][1],x+w/2,y+131,24,accent);
+  }
+ }
  const words=lineFor.final(data.hikes_booked).split(" ");let lines=[],cur="";g.font='700 35px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>880){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);
  const lineY=top+usedRows*(ht+gapY)+16;
  // The illustration stays unchanged; a restrained dark text halo keeps the sign-off and copy legible over the bright moon.
@@ -576,6 +587,11 @@ function startStory(){
  slides=[];const add=(theme,draw)=>slides.push({theme,draw});const count=stats.hikes_booked,rank=rankOf(count),routes=(n,total,label)=>Number.isInteger(n)&&n<total?label+": "+n+" of "+total+" "+plural(total,"hike","hikes"):null;
  if(count>0)add(1,()=>{const s=putScene("rank-scene");text(s,"kicker",example?"Example profile · fictional data":"Your title for 2026");addBadge(s,rank);title(s,rank.title,"rank-title");metric(s,fmt(count),"");title(s,plural(count,"HIKE","HIKES"));banter(s,rank.line);});
  if(count>0&&available(stats.distance_km))add(2,()=>{const s=putScene();hero(s,"Estimated distance",fmt(stats.distance_km),"km","ON THE TRAIL",null,routes(stats.routes_with_distance,count,"Distance data"));banter(s,lineFor.distance(stats.distance_km));});
+ if(count>0&&available(stats.distance_km))add(10,()=>{
+  const s=putScene("story-focus steps");
+  hero(s,"Estimated steps",fmt(estimatedSteps(stats.distance_km)),"","STEPS","Based on a 75 cm step length",routes(stats.routes_with_distance,count,"Distance data"));
+  banter(s,"Your walking boots have earned a rest.");
+ });
  if(count>0&&available(stats.ascent_m))add(3,()=>{const s=putScene();hero(s,"Estimated elevation gain",fmt(stats.ascent_m),"m","UP WE WENT",null,routes(stats.routes_with_ascent,count,"Elevation data"));banter(s,lineFor.ascent(stats.ascent_m));});
  if(stats.night_hikes>0)add(4,()=>{const s=putScene();hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES"));banter(s,lineFor.night(stats.night_hikes));});
  if(count>0&&available(stats.longest_hike_km))add(5,()=>{const s=putScene();text(s,"kicker","Longest mapped hike");title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");banter(s,lineFor.longest(stats.longest_hike_km));});
@@ -598,7 +614,7 @@ window.addEventListener("pagehide",()=>{
 function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
 function render(){
  sceneTheme=page===0?0:slides[page-1].theme;$("stage").dataset.theme=String(sceneTheme);landscape();
- const total=page===0?10:slides.length+1;
+ const total=page===0?11:slides.length+1;
  $("progress").replaceChildren(...Array.from({length:total},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
  $("pageNumber").hidden=page===0;
  $("pageNumber").textContent=String(page+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
