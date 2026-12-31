@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-w+tx9FupItGHabdT2b2SF4uZqR8ZU3NgwCcVZmY2CI4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-9235z7dJ3UV//VIjZjl/UCzzXD69PDjXc3s0L8dn5xw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -501,6 +501,11 @@ let grain=null;
 function noisePattern(){if(grain)return grain;let c=document.createElement("canvas");c.width=c.height=180;let g=c.getContext("2d");let data=g.createImageData(180,180),r=rand(7769);for(let i=0;i<data.data.length;i+=4){let v=Math.floor(r()*255);data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=26;}g.putImageData(data,0,0);grain=ctx.createPattern(c,"repeat");return grain;}
 // The bridge uses a 390 x 844 design grid. Keep the walkers and sun
 // proportional while letting the ridges fill wider viewports.
+// Depth runs from distant ridges (0) to foreground (1).
+function settle(t,depth){
+ const progress=Math.min(1,Math.max(0,t/(1.2+.4*depth)));
+ return (12+20*depth)*(.5+.5*Math.cos(Math.PI*progress));
+}
 function drawCrossing(w,h){
  const c=ctx,[sky,haze,sun,a,b,d,e]=themes[10],ink="#21152e";
  const copy=document.querySelector(".steps .banter");
@@ -520,13 +525,13 @@ function drawCrossing(w,h){
  }
  function paint(t){
  R=rand(333);
- const rise=k=>Math.pow(1-Math.min(1,t/k),3);
- const layer=(k,fn)=>{c.save();c.translate(0,250*rise(k));fn();c.restore()};
+ const rise=k=>settle(t,(k-.64)/.56);
+ const layer=(k,fn)=>{c.save();c.translate(0,rise(k));fn();c.restore()};
  const g=c.createLinearGradient(0,h*.12,0,h-179*sy);
  g.addColorStop(0,sky);g.addColorStop(.5,"#7b345c");g.addColorStop(1,haze);
  c.fillStyle=g;c.fillRect(0,0,w,h);
  c.save();c.translate(0,h-844*sy);c.scale(sx,sy);
- c.save();c.translate(210,0);c.scale(sy/sx,1);disk(0,569+145*rise(1.25),88,sun);c.restore()
+ c.save();c.translate(210,0);c.scale(sy/sx,1);disk(0,569+settle(t,0),88,sun);c.restore()
  layer(.64,()=>ridge([[0,496],[57,549],[98,527],[164,585],[207,603],[297,535],[316,548],[390,471]],a))
  layer(.83,()=>ridge([[0,562],[72,595],[105,574],[172,625],[218,638],[306,589],[390,538]],b,22))
  layer(1,()=>ridge([[0,595],[76,651],[137,665],[229,712],[275,681],[328,664],[390,593]],d,42))
@@ -547,14 +552,14 @@ function drawCrossing(w,h){
  function frame(now){
  const t=reduced?5:Math.max(0,(now-start)/1000);
  if(!reduced)landscapeFrame=requestAnimationFrame(frame);
- if(now-last<32)return;
+ if(t>=1.6&&now-last<32)return;
  last=now;
  // Cache the settled ridges and bridge beneath the birds and hikers.
  if(backdrop){
    c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(backdrop,0,0);c.restore();
  }else{
    paint(t);
-   if(t>=1.25&&!reduced){
+   if(t>=1.6&&!reduced){
     backdrop=document.createElement("canvas");
     backdrop.width=canvas.width;backdrop.height=canvas.height;
     backdrop.getContext("2d").drawImage(canvas,0,0);
@@ -567,7 +572,7 @@ function drawCrossing(w,h){
   line("M0 0q4 -1 8 "+wing+"q4 "+(-wing-1)+" 8 "+(-wing),e,1.35);
   c.restore();
  }
- c.save();c.translate(0,h-844*sy+250*Math.pow(Math.max(0,1-t/1.2),3));c.scale(sx,sy);
+ c.save();c.translate(0,h-844*sy+sy*settle(t,1));c.scale(sx,sy);
  for(let i=0;i<3;i++){
  let x=43+((t*19*sy/sx+i*38*sy/sx+95)%304),phase=t*5.65+i*2.2,sz=[.96,.87,1.06][i];
  c.save();c.globalAlpha=Math.min(1,(x-43)/9,(347-x)/9);c.translate(x,floor(x)-1);c.scale(sz*sy/sx,sz);c.lineCap='round'
@@ -603,7 +608,7 @@ function drawJourney(n,width,height){
  const elapsed=now-start;
  const continuous=n>2&&n!==7;
  if(!still&&(continuous||elapsed<3200))landscapeFrame=requestAnimationFrame(frame);
- if(now-last<(n<3||elapsed<1300?16:50) && (continuous||elapsed<3200))return;last=now;
+ if(now-last<(n<3||elapsed<1600?0:32) && (continuous||elapsed<3200))return;last=now;
  const t=still?5:(now-start)/1000;
  const c=ctx,R=rand(333),[sky,haze,sun,a,b,d,e]=themes[n],night=n===4;
  c.save();c.fillStyle=night?'#081936':sky;c.fillRect(0,0,width,height);
@@ -618,7 +623,9 @@ function drawJourney(n,width,height){
  }
  let g=c.createLinearGradient(0,100,0,665);g.addColorStop(0,night?'#081936':sky);g.addColorStop(.5,sky);g.addColorStop(1,night?'#487baa':haze);c.fillStyle=g;c.fillRect(0,0,390,844);
  // Move connected features together, from the distant skyline to the foreground.
- const rise=duration=>400*Math.pow(Math.max(0,1-t/duration),3);
+ const rise=duration=>n===1
+  ? 400*Math.pow(Math.max(0,1-t/duration),3)
+  : settle(t,duration===1.25?0:(duration-.58)/.42);
  const beginLayer=duration=>{c.save();c.translate(0,rise(duration))};
  const layer=(duration,...args)=>{beginLayer(duration);ridge(...args);c.restore()};
  if(night){ // Moonlit lake
@@ -727,7 +734,7 @@ function drawJourney(n,width,height){
  beginLayer(1)
  ridge([[0,623],[81,708],[228,746],[310,667],[390,604]],e,83)
  c.restore()
- for(let [x,y] of [[48,457],[68,449],[88,463]])line('M'+x+' '+y+'q6 0 9 4q4-4 10-4',e,1.5)
+ for(let [x,y] of [[48,457],[68,449],[88,463]])line('M'+(x+(still?0:24*Math.sin(t*.24)))+' '+y+'q6 0 9 4q4-4 10-4',e,1.5)
  }
  c.restore();
  c.save();c.globalAlpha=.94;c.fillStyle=noisePattern();c.fillRect(0,0,width,height);c.restore()
