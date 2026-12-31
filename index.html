@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#153d35">
+<meta name="theme-color" content="#c5f06e">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Your year outdoors with EXP SCTY. Discover your personal 2026 Wrapped.">
 <meta property="og:title" content="YOUR EXP SCTY 2026 WRAPPED">
 <meta property="og:description" content="Your year outdoors, wrapped.">
-<title>EXP SCTY · Your 2026 Wrapped</title>
+<title>EXP SCTY · Your Wrapped 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -152,6 +152,59 @@ html,body{font-family:var(--body)}
  .longest{font-size:clamp(40px,8.4vh,68px)}
  .story-focus{margin-top:18px}
 }
+/* Bright opening, bold colour changes, and minimal data-led story slides. */
+.stage[data-theme="0"] header,.stage[data-theme="0"] .cover-title{color:#14392d}
+.stage[data-theme="0"] .mark:before,.stage[data-theme="0"] .mark:after{background:#14392d}
+.stage[data-theme="0"] .kicker{color:#174e38}
+.stage[data-theme="0"] .icon-btn{border-color:#214e3b80;color:#14392d}
+.stage[data-theme="0"] .progress .segment{background:#14392d66}
+.stage[data-theme="0"] .lookup-card{background:#14392df4}
+.stage[data-theme="0"] .link-plain{background:#14392d}
+.scene.cover .cover-title{font-size:clamp(78px,min(16vw,17vh),190px);margin-bottom:16px}
+.scene.cover .lookup-card{gap:12px}
+.lookup-card .disclaimer{font-size:11px}
+.map-screen,.activities-screen{align-self:flex-start;margin-top:clamp(18px,4.2vh,48px);gap:7px}
+.map-screen .display,.activities-screen .display{font-size:clamp(47px,8vw,100px);margin-top:3px}
+.map-screen .metric{font-size:clamp(56px,10vw,116px);margin:0}
+.map-screen .metric .unit{font-size:.42em}
+.map-layout{width:min(100%,660px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;animation:softReveal .65s .25s both}
+.uk-atlas{width:100%;height:min(42vh,410px);overflow:visible;display:block;filter:drop-shadow(0px 3px 4px #131b2620)}
+.uk-coast{fill:#f0ffd1;stroke:#c4f4d7;stroke-width:.7;stroke-linejoin:round}
+.map-journey{fill:none;stroke:#143c48;stroke-width:1.6;stroke-dasharray:4 4;animation:mapLine .9s ease both}
+@keyframes mapLine{from{opacity:0;stroke-dashoffset:20}to{opacity:1;stroke-dashoffset:0}}
+.map-pin{fill:#d9ff83;stroke:#133a43;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:mapPin .5s cubic-bezier(.2,.8,.3,1.3) both}
+@keyframes mapPin{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.map-origin{fill:#173d4b;stroke:#fff;stroke-width:1.3}
+.map-list{display:flex;flex-direction:column;gap:7px;text-align:left;max-height:260px;overflow:auto;pointer-events:auto;scrollbar-width:thin}
+.map-item{display:flex;justify-content:space-between;gap:12px;background:#153c4bbd;border:1px solid #e6ffdc42;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.25}
+.map-item span:last-child{color:#d9ff83;white-space:nowrap}
+.map-help{font-size:11px;color:#f1ffcf;line-height:1.35;margin:0}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,550px);gap:10px;animation:softReveal .56s .22s both}
+.activity-card{border-radius:16px;background:#152d3dd1;border:1px solid #e1f8dd65;padding:15px 9px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px;font-weight:800;line-height:1.2;animation:rise .65s cubic-bezier(.17,.9,.2,1.15) both}
+.activity-icon{font-size:34px;line-height:1.2}
+.activity-grid .activity-card:nth-child(2n){animation-delay:.12s}
+.activity-grid .activity-card:nth-child(n+3){animation-delay:.22s}
+@media(max-width:600px){
+ .scene.cover .cover-title{font-size:clamp(74px,20vw,116px)}
+ .scene.cover .lookup-card{gap:11px}
+ .map-screen,.activities-screen{margin-top:clamp(11px,2.4vh,28px)}
+ .map-screen .display,.activities-screen .display{font-size:clamp(49px,12vw,76px)}
+ .map-screen .metric{font-size:clamp(55px,15vw,92px)}
+ .map-layout{grid-template-columns:1fr;gap:6px}
+ .uk-atlas{height:min(39vh,330px)}
+ .map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:108px}
+ .map-item{padding:7px 8px;font-size:11px}
+ .activity-card{padding:13px 6px}
+ .activity-icon{font-size:31px}
+}
+@media(max-height:700px){
+ .scene.cover .cover-title{font-size:clamp(58px,12vh,82px);margin-bottom:4px}
+ .map-screen .display,.activities-screen .display{font-size:clamp(39px,8.2vh,60px)}
+ .map-screen .metric{font-size:clamp(46px,10vh,70px)}
+ .uk-atlas{height:min(36vh,270px)}
+ .map-list{max-height:75px}
+ .activity-card{padding:8px 6px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -175,19 +228,21 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:1});
 const plural=(n,one,many=one+"s")=>n===1?one:many;
 let page=0, stats=null, example=false, loading=false, slides=[];
-const exampleStats={status:"ok",year:2026,basis:"approved_booking_estimate",hikes_booked:4,ticket_places:6,routes_with_distance:3,distance_km:34.3,ascent_m:925,routes_with_ascent:3,duration_minutes:566,routes_with_duration:3,countries:1,night_hikes:1,longest_hike_name:"Explorers Hike: Hassocks to Lewes 📍",longest_hike_km:17.1};
+const exampleStats={status:"ok",year:2026,basis:"approved_booking_estimate",hikes_booked:4,ticket_places:6,routes_with_distance:3,distance_km:34.3,ascent_m:925,routes_with_ascent:3,duration_minutes:566,routes_with_duration:3,countries:2,night_hikes:1,uk_destinations:[{name:"Curbar Gap",bookings:1},{name:"Denbies / Surrey Hills",bookings:1},{name:"Hassocks to Lewes",bookings:1}],laax_activities:["Trail running","Morning yoga","Via Ferrata"],longest_hike_name:"Explorers Hike: Hassocks to Lewes 📍",longest_hike_km:17.1};
 const canvas=$("landscape"),ctx=canvas.getContext("2d");
 let sceneTheme=0;
 function rand(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};}
 const themes=[
- ["#103f31","#668d58","#e5f9a4","#759c70","#456c50","#2e5542","#133b32",false],
- ["#123f39","#4c8973","#dcff9c","#6bb490","#397657","#225d49","#11382e",false],
- ["#0f3c54","#5795a4","#d9f7c8","#78aca7","#477c88","#255b70","#123e50",false],
- ["#253d27","#82965e","#eaffaa","#97ad74","#527b53","#355b41","#213d2f",false],
- ["#081e2f","#28555e","#d9ffc2","#447d80","#30626c","#204754","#102b37",true],
- ["#1b503d","#7fa66e","#e8ffb7","#8bb882","#4d8a6b","#2d654e","#164435",false],
- ["#123d45","#5b8b97","#def6c2","#7fb9b8","#48898f","#28616e","#153d4c",false],
- ["#173925","#7c9a58","#e9ff9b","#9eb479","#68874f","#3f6440","#1b402b",false]
+ ["#b0e95c","#e8fa91","#fff9ce","#a1cc72","#6ca462","#44835c","#1c5544",false],
+ ["#14382d","#347c5d","#d8ffb0","#7dba80","#428761","#225d46","#133b2e",false],
+ ["#143d64","#468cc1","#d7f6ff","#83b6d0","#4d88ad","#2f6392","#17476c",false],
+ ["#4e5630","#acb14c","#f8ffb8","#b8c66c","#7a944a","#536b36","#333e22",false],
+ ["#0b2440","#294b72","#c6f4ff","#496e8e","#365778","#253f60","#142a43",true],
+ ["#10545a","#40999a","#c8fff0","#82c6be","#4b9c97","#2c7979","#17484d",false],
+ ["#4e2537","#9a5e70","#ffe4cf","#bc8c87","#8b626b","#663c58","#412a40",false],
+ ["#183f54","#458b99","#c4fff0","#71b1ae","#48838e","#2a5c70","#153e50",false],
+ ["#715424","#b89443","#fff2b4","#d1b45c","#a2873c","#70582b","#46351d",false],
+ ["#1d3e56","#67999e","#d4f8db","#87b8ad","#4e8e8a","#346d72","#244757",false]
 ];
 function mountain(rng,w,h,base,amp,colour,div=16){
  ctx.beginPath();ctx.moveTo(0,h);let prev=base;
@@ -229,20 +284,20 @@ function hero(s,kicker,val,unit,label,note,secondary){
 }
 function cleanEvent(str){return String(str||"").replace(/^(Explorers Club|The Explorers|Explorers Hike|EXP|EXP World 26):\s*/i,"").replace(/📍/g,"").trim();}
 function available(n){return typeof n==="number"&&Number.isFinite(n);}
-function profileValid(s){return s&&s.status==="ok"&&s.year===2026&&Number.isInteger(s.hikes_booked)&&s.hikes_booked>0&&s.hikes_booked<=18&&Number.isInteger(s.routes_with_distance)&&s.routes_with_distance>=0;}
+function profileValid(s){return s&&s.status==="ok"&&s.year===2026&&Number.isInteger(s.hikes_booked)&&s.hikes_booked>=0&&s.hikes_booked<=18&&Number.isInteger(s.routes_with_distance)&&s.routes_with_distance>=0&&(s.hikes_booked>0||Array.isArray(s.laax_activities)&&s.laax_activities.length>0);}
 function renderCover(){
  let s=putScene("cover");
  text(s,"kicker","Your personal year outdoors");
  const heading=E("h1","display cover-title");heading.append(E("span","","2026"),E("span","","WRAPPED"));s.append(heading);
  let form=E("form","lookup-card");form.setAttribute("aria-label","Find my Wrapped");form.autocomplete="off";
- let intro=E("p","look-intro","Enter the email address you used to book your EXP hikes.");
- let label=E("label","", "Booking email");label.htmlFor="email";
- let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="you@example.com";
+ let intro=E("p","look-intro","Enter the email you booked with.");
+ 
+ let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="you@example.com";input.setAttribute("aria-label","Booking email");
  let submit=E("button","primary","See my Wrapped");submit.type="submit";
  let notice=E("p","notice","");notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");
  let demo=E("button","demo-btn","Preview an example");demo.type="button";
- let disclaimer=E("p","disclaimer","We show summary booking statistics only. Use your own email address.");
- form.append(intro,label,input,submit,notice,demo,disclaimer);s.append(form);
+ let disclaimer=E("p","disclaimer","Use your own booking email.");
+ form.append(intro,input,submit,notice,demo,disclaimer);s.append(form);
  let footer=E("a","link-plain","See the community Wrapped");footer.href="https://expscty.co/wrapped";footer.rel="noopener noreferrer";footer.target="_blank";s.append(footer);
  demo.addEventListener("click",()=>{if(!loading){example=true;stats=exampleStats;startStory();}});
  form.addEventListener("submit",async ev=>{
@@ -260,27 +315,56 @@ function renderCover(){
   finally{loading=false;submit.disabled=false;demo.disabled=false;submit.textContent="See my Wrapped";}
  });
 }
-function startStory(){slides=[
- ()=>{const s=putScene();hero(s,example?"Example profile · fictional data":"Your year on foot",fmt(stats.hikes_booked),"",plural(stats.hikes_booked,"HIKE","HIKES")+" BOOKED", "You made time for the outdoors in 2026.", "Different dates count separately. Extra ticket places don't add to your hiking count.");},
- ()=>{const s=putScene();if(available(stats.distance_km))hero(s,"Your distance",fmt(stats.distance_km),"km","ON THE TRAIL","An estimated distance from your "+stats.routes_with_distance+" matched "+plural(stats.routes_with_distance,"route")+".",stats.routes_with_distance<stats.hikes_booked?"Route data is missing for "+(stats.hikes_booked-stats.routes_with_distance)+" of your booked hikes.":"Based on mapped route lengths, not recorded individual distance.");else{text(s,"kicker","Your distance");title(s,"EVERY STEP COUNTS");text(s,"note","We don't have exact route distances for your booked hikes yet.");}},
- ()=>{const s=putScene();if(available(stats.ascent_m))hero(s,"Up we go",fmt(stats.ascent_m),"m","ELEVATION GAIN","Estimated ascent from "+stats.routes_with_ascent+" mapped "+plural(stats.routes_with_ascent,"route")+".","Not a recording of your actual ascent.");else{text(s,"kicker","Elevation gain");title(s,"THE ONLY WAY IS UP");text(s,"note","Your booked routes don't have verified ascent figures yet.");}},
- ()=>{const s=putScene();if(stats.night_hikes>0)hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES"),"A different way to experience the outdoors.","Booked night hikes only.");else{text(s,"kicker","After dark");title(s,"DAYLIGHT ADVENTURER");text(s,"note","No night hikes appear in your 2026 bookings. Here's to new experiences in 2027.");}},
- ()=>{const s=putScene();text(s,"kicker","Your longest mapped hike");if(available(stats.longest_hike_km)){title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");text(s,"note","The longest mapped route among your booked hikes.");}else{title(s,"A YEAR OF MEMORIES");text(s,"note","We don't have a matched route to identify your longest hike yet.");}},
- ()=>{const s=putScene();if(available(stats.duration_minutes)){let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Time outside",fmt(hrs),"hrs","ON THE TRAILS","Estimated route time across "+stats.routes_with_duration+" matched "+plural(stats.routes_with_duration,"route")+".","Route estimates, not your personal moving time.");}else{text(s,"kicker","Time outside");title(s,"TIME WELL SPENT");text(s,"note","We don't have route-time estimates for your booked hikes yet.");}},
- ()=>{const s=putScene();text(s,"kicker",example?"Example profile · fictional data":"That's your year");title(s,"SEE YOU OUT THERE","stat-label");const grid=E("div","summary");for(const [v,l] of [[stats.hikes_booked,"Hikes booked"],[available(stats.distance_km)?fmt(stats.distance_km)+" km":"Not available","Estimated route distance"],[available(stats.ascent_m)?fmt(stats.ascent_m)+" m":"Not available","Estimated ascent"],[stats.ticket_places,"Approved ticket places"]]){const tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);text(s,"secondary","Booking-based summary. Individual attendance and route completion are not verified.");
- const share=E("div","share");let btn=E("button","primary","Share my summary");btn.type="button";btn.addEventListener("click",async()=>{let message="My EXP SCTY 2026 Wrapped: "+stats.hikes_booked+" "+plural(stats.hikes_booked,"hike")+" booked"+(available(stats.distance_km)?", an estimated "+fmt(stats.distance_km)+" km of mapped routes":"")+". See you out there in 2027!";try{if(navigator.share){await navigator.share({title:"EXP SCTY 2026 Wrapped",text:message,url:location.origin+location.pathname});}else if(navigator.clipboard){await navigator.clipboard.writeText(message+" "+location.origin+location.pathname);btn.textContent="Copied!";}}catch{}});
- let again=E("button","primary","Start again");again.type="button";again.addEventListener("click",reset);share.append(btn,again);s.append(share);}
-];page=1;render();}
+const UK_COAST="M199,321 183,329 177,321 169,323 173,320 167,316 155,321 158,316 152,319 149,312 170,299 175,290 173,278 160,281 171,268 186,263 191,267 192,260 198,264 191,257 197,233 190,239 181,225 186,212 192,209 184,208 174,216 166,211 166,219 158,213 158,220 152,212 162,191 157,177 164,177 158,174 160,168 155,179 153,174 149,179 157,165 147,174 149,182 145,196 140,198 146,180 142,181 144,164 153,158 146,159 149,153 155,151 150,151 153,147 142,158 136,153 145,151 132,150 140,148 140,141 145,141 142,137 147,137 142,136 146,131 141,131 147,127 139,128 139,122 145,123 140,113 153,113 147,105 150,105 148,99 156,100 152,96 155,87 161,89 160,92 165,89 165,93 193,87 190,97 174,112 167,111 178,113 166,121 174,118 169,124 185,117 215,121 202,155 187,162 195,159 201,165 187,174 178,171 209,177 219,188 227,220 239,226 249,238 246,241 253,256 245,250 236,252 244,251 255,262 256,272 250,278 257,283 261,276 274,277 283,288 280,305 276,310 273,308 273,315 264,318 268,317 267,323 258,327 277,329 269,345 255,351 235,351 223,345 225,349 211,351 212,356 205,354 203,358 196,351 185,353 181,368 170,360 170,364 160,365 151,377 146,371 142,374 158,358 170,336 193,336 204,316 199,321Z M112,206 127,200 135,202 142,215 138,221 144,219 147,225 145,230 142,222 145,232 136,240 124,240 117,228 112,237 105,237 95,227 112,206Z M229,27 225,45 226,33 218,31 226,29 220,25 225,19 224,27 229,26Z M118,116 116,99 119,104 131,90 129,100 133,101 125,105 129,106 125,110 123,106 118,116Z M125,129 121,126 124,121 130,126 130,118 133,131 142,134 136,140 139,135 130,136 125,129Z M142,160 129,164 135,162 130,156 133,153 142,160Z";
+const DESTINATIONS={"Denbies / Surrey Hills":["Surrey",237,334,51.24,-0.33],"Newlands Corner":["Surrey",237,334,51.23,-0.50],"Haslemere":["Surrey",237,334,51.09,-0.71],"Seaford":["Sussex",251,350,50.77,0.10],"Arundel":["Sussex",251,350,50.86,-0.55],"Hassocks to Lewes":["Sussex",251,350,50.92,-0.14],"Lewes":["Sussex",251,350,50.87,0.01],"Devil’s Dyke":["Sussex",251,350,50.89,-0.20],"Malvern Hills":["Malvern Hills",206,300,52.10,-2.33],"Curbar Gap":["Peak District",218,261,53.27,-1.60],"Kinder Scout":["Peak District",218,261,53.39,-1.87],"Bamford Edge":["Peak District",218,261,53.35,-1.69],"Durdle Door":["Dorset",207,356,50.62,-2.28],"Cleeve Hill":["Cotswolds",209,306,51.94,-2.02]};
+function distanceFromLondon(lat,lon){const r=Math.PI/180;const a=Math.sin((lat-51.5074)*r/2)**2+Math.cos(51.5074*r)*Math.cos(lat*r)*Math.sin((lon+0.1278)*r/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(a))/5)*5;}
+const SVG=(tag,attrs={})=>{let e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
+function drawUKMap(s){
+ let source=Array.isArray(stats.uk_destinations)?stats.uk_destinations:[];let groups=new Map(),distances=[];
+ for(const item of source){const d=DESTINATIONS[item.name];if(!d)continue;let [region,x,y,lat,lon]=d;let km=distanceFromLondon(lat,lon);distances.push({name:item.name,km});const prev=groups.get(region)||{region,x,y,count:0,km:0};prev.count+=Number(item.bookings)||1;prev.km=Math.max(prev.km,km);groups.set(region,prev);}
+ let furthest=distances.sort((a,b)=>b.km-a.km)[0];
+ text(s,"kicker","Your UK adventures");title(s,"WHERE YOU WENT");if(furthest){metric(s,fmt(furthest.km),"km");text(s,"legend","Furthest booked destination from London · "+furthest.name);}
+ const layout=E("div","map-layout");let svg=SVG("svg",{viewBox:"78 12 220 380",class:"uk-atlas",role:"img","aria-label":"UK map showing your booked hiking regions and approximate straight-line connections from London"});
+ svg.append(SVG("path",{d:UK_COAST,class:"uk-coast"}));
+ const list=E("div","map-list");let i=0;
+ for(const g of groups.values()){const line=SVG("path",{d:"M248 325 Q"+((248+g.x)/2-9)+" "+((325+g.y)/2-12)+" "+g.x+" "+g.y,class:"map-journey"});line.style.animationDelay=(.42+i*.13)+"s";svg.append(line);const pin=SVG("circle",{cx:g.x,cy:g.y,r:5.8,class:"map-pin"});pin.style.animationDelay=(.55+i*.13)+"s";svg.append(pin);const item=E("div","map-item");item.append(E("span","",g.region),E("span","",g.count+" "+plural(g.count,"hike")));list.append(item);i++;}
+ svg.append(SVG("circle",{cx:248,cy:325,r:4.3,class:"map-origin"}));const london=SVG("text",{x:255,y:320,fill:"#173d4b","font-size":"8","font-weight":"800"});london.textContent="LONDON";svg.append(london);
+ layout.append(svg,list);s.append(layout);text(s,"map-help","Approximate straight-line reference, not actual travel distance.");
+}
+const ACTIVITY_ICONS={"Trail running":"🏃","White water rafting":"🚣","Morning yoga":"🧘","Spa session":"♨️","High ropes course":"🌲","Via Ferrata":"🧗"};
+function drawActivities(s){text(s,"kicker","Switzerland · LAAX 2026");title(s,"YOUR ALPINE ADVENTURES");const activities=stats.laax_activities.filter(x=>Object.hasOwn(ACTIVITY_ICONS,x));const area=E("div","activity-grid");for(const a of activities){let tile=E("div","activity-card");let icon=E("div","activity-icon",ACTIVITY_ICONS[a]);icon.setAttribute("aria-hidden","true");tile.append(icon,E("span","",a));area.append(tile);}s.append(area);text(s,"map-help","Activities booked. Attendance not verified.");}
+function startStory(){
+ slides=[];
+ const add=(theme,draw)=>slides.push({theme,draw});
+ const count=stats.hikes_booked;
+ const routes=(count,total)=>count+" of "+total+" "+plural(total,"booked route")+" mapped";
+ if(count>0)add(1,()=>{const s=putScene();hero(s,example?"Example profile · fictional data":"Your year on foot",fmt(count),"",plural(count,"HIKE","HIKES")+" BOOKED");});
+ if(count>0&&available(stats.distance_km))add(2,()=>{const s=putScene();hero(s,"Estimated distance",fmt(stats.distance_km),"km","ON THE TRAIL",routes(stats.routes_with_distance,count));});
+ if(count>0&&available(stats.ascent_m))add(3,()=>{const s=putScene();hero(s,"Estimated elevation gain",fmt(stats.ascent_m),"m","UP WE WENT",routes(stats.routes_with_ascent,count));});
+ if(stats.night_hikes>0)add(4,()=>{const s=putScene();hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES")+" BOOKED");});
+ if(count>0&&available(stats.longest_hike_km))add(5,()=>{const s=putScene();text(s,"kicker","Longest mapped hike");title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");});
+ if(count>0&&available(stats.duration_minutes))add(6,()=>{const s=putScene();let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Estimated route time",fmt(hrs),"hrs","ON THE TRAIL",routes(stats.routes_with_duration,count));});
+ if(Array.isArray(stats.uk_destinations)&&stats.uk_destinations.some(x=>Object.hasOwn(DESTINATIONS,x.name)))add(7,()=>{drawUKMap(putScene("map-screen"));});
+ if(Array.isArray(stats.laax_activities)&&stats.laax_activities.some(x=>Object.hasOwn(ACTIVITY_ICONS,x)))add(8,()=>{drawActivities(putScene("activities-screen"));});
+ add(9,()=>{const s=putScene();text(s,"kicker",example?"Example profile · fictional data":"That's your year");title(s,"SEE YOU OUT THERE");const grid=E("div","summary");
+ const summary=[[stats.hikes_booked,"Hikes booked"]];if(available(stats.distance_km))summary.push([fmt(stats.distance_km)+" km","Estimated route distance"]);if(available(stats.ascent_m))summary.push([fmt(stats.ascent_m)+" m","Estimated ascent"]);if(Array.isArray(stats.laax_activities)&&stats.laax_activities.length)summary.push([stats.laax_activities.length,"LAAX activities booked"]);if(stats.ticket_places>0)summary.push([stats.ticket_places,"Approved hike places"]);
+ for(const [v,l] of summary){let tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);text(s,"map-help","Based on bookings, not verified attendance.");
+ const share=E("div","share");let btn=E("button","primary","Share my summary");btn.type="button";btn.addEventListener("click",async()=>{let message="My EXP SCTY 2026 Wrapped: "+stats.hikes_booked+" "+plural(stats.hikes_booked,"hike")+" booked"+(available(stats.distance_km)?", an estimated "+fmt(stats.distance_km)+" km of mapped routes":"")+". See you out there in 2027!";try{if(navigator.share){await navigator.share({title:"EXP SCTY Your Wrapped",text:message,url:location.origin+location.pathname});}else if(navigator.clipboard){await navigator.clipboard.writeText(message+" "+location.origin+location.pathname);btn.textContent="Copied!";}}catch{}});
+ let again=E("button","primary","Start again");again.type="button";again.addEventListener("click",reset);share.append(btn,again);s.append(share);
+ });page=1;render();
+}
 function reset(){stats=null;slides=[];page=0;example=false;render();}
 function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
 function render(){
- sceneTheme=page;landscape();
- $("progress").replaceChildren(...Array.from({length:8},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
- $("pageNumber").textContent=String(page+1).padStart(2,"0")+" / 08";
+ sceneTheme=page===0?0:slides[page-1].theme;$("stage").dataset.theme=String(sceneTheme);landscape();
+ const total=page===0?1:slides.length+1;
+ $("progress").replaceChildren(...Array.from({length:total},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
+ $("pageNumber").hidden=page===0;
+ $("pageNumber").textContent=String(page+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
  $("previous").hidden=page===0;
  $("next").hidden=page===0||page===slides.length;
  $("leftTap").hidden=page===0;$("rightTap").hidden=page===0;
- if(page===0)renderCover();else if(slides[page-1])slides[page-1]();
+ if(page===0)renderCover();else if(slides[page-1])slides[page-1].draw();
 }
 $("restart").addEventListener("click",reset);$("previous").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
 $("leftTap").addEventListener("click",()=>step(-1));$("rightTap").addEventListener("click",()=>step(1));
