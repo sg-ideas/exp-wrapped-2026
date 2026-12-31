@@ -26,7 +26,7 @@ The form sends a trimmed email in a JSON POST to Supabase Edge Function wrapped-
 
 ## Regression checks
 
-1. Serve from the repository with `python3 -m http.server 8000 --bind 127.0.0.1`. Open http://127.0.0.1:8000/ and choose “Preview an example”. Mock the endpoint locally for ok, invalid, not_found, throttled, malformed and network failure cases.
+1. Serve from the repository with `python3 -m http.server 8000 --bind 127.0.0.1`. Open http://127.0.0.1:8000/ for the login screen or append `?preview=1` for the fictional story. The Framer PersonalWrapped component forwards only this flag. Mock the endpoint locally for ok, invalid, not_found, throttled, malformed and network failure cases.
 2. Test 320×568, 390×844, landscape and desktop. Check width 600 and height 700 breakpoints, desktop rules from 701 px in both dimensions, browser chrome, keyboard, reduced motion and font fallback. Check long labels, clipping, progress, map controls, final sharing, back and restart.
 3. Use `?story-safe-preview=1` for the fictional export overlay. Check actual PNG and mobile sharing with synthetic data. For UI work compare both live experiences on mobile and desktop, including iframe sizing. Report any untested surfaces.
 
