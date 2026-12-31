@@ -12,7 +12,7 @@
 <title>EXP SCTY · Your Wrapped 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--cream:#f1ffcf;--ink:#122b28;--muted:#e3efcf;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -107,11 +107,11 @@ header{position:absolute;inset:0 0 auto;z-index:9;padding:calc(14px + var(--safe
  .tile{min-height:62px;padding:7px}
 }
 /* A taller editorial display, with the community story's staggered rise treatment. */
-:root{--display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--body:"DM Sans",Arial,Helvetica,sans-serif;--accent:#d9ff83}
+:root{--display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;--body:"DM Sans",Arial,Helvetica,sans-serif;--accent:#d9ff83}
 html,body{font-family:var(--body)}
 .scene{animation:none;gap:10px}
 .kicker{font-family:monospace;font-size:clamp(12px,1.55vw,15px);letter-spacing:.16em;font-weight:700;color:var(--accent);animation:rise .6s both}
-.display,.metric,.tile b{font-family:var(--display);font-stretch:normal;font-weight:400;letter-spacing:-.025em;text-shadow:none}
+.display,.metric,.tile b{font-family:var(--display);font-stretch:normal;font-weight:700;letter-spacing:-.025em;text-shadow:none}
 .cover-title{font-size:clamp(76px,min(15.1vw,17vh),183px);line-height:.80;letter-spacing:-.035em;margin:7px 0 8px}
 .cover-title span{display:block;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) both}
 .cover-title span+span{animation-delay:.1s}
@@ -121,7 +121,7 @@ html,body{font-family:var(--body)}
 .primary{background:var(--accent);color:#123327}
 .metric{font-size:clamp(116px,min(26vw,25vh),238px);line-height:.79;letter-spacing:-.035em;display:flex;align-items:baseline;justify-content:center;max-width:100%;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) .09s both;color:var(--cream)}
 .metric .digits{display:block;white-space:nowrap}
-.metric .unit{font-family:var(--display);font-weight:400;font-size:.34em;letter-spacing:.015em;line-height:1;text-transform:uppercase;margin-left:.12em;color:var(--accent)}
+.metric .unit{font-family:var(--display);font-weight:700;font-size:.34em;letter-spacing:.015em;line-height:1;text-transform:uppercase;margin-left:.12em;color:var(--accent)}
 .metric[data-wide="true"]{font-size:clamp(90px,min(20vw,21vh),192px)}
 .stat-label{font-size:clamp(55px,min(12vw,13vh),132px);line-height:.82;letter-spacing:-.025em;margin-top:8px;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) .19s both}
 .longest{font-size:clamp(49px,min(9.4vw,9.8vh),104px);line-height:.88;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) .09s both}
@@ -132,7 +132,7 @@ html,body{font-family:var(--body)}
 .tile{animation:rise .55s cubic-bezier(.17,.9,.2,1.15) both}
 .tile:nth-child(1){animation-delay:.24s}.tile:nth-child(2){animation-delay:.32s}.tile:nth-child(3){animation-delay:.40s}.tile:nth-child(4){animation-delay:.48s}
 .share{animation:softReveal .6s .55s both}
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rise{from{transform:translateY(60px) rotate(4deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
 @keyframes softReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){
  .scene.cover{margin-top:clamp(12px,3.3vh,34px)}
@@ -204,6 +204,61 @@ html,body{font-family:var(--body)}
  .uk-atlas{height:min(36vh,270px)}
  .map-list{max-height:75px}
  .activity-card{padding:8px 6px}
+}
+/* Achievement cards, exact community display face, and concise personalised lines. */
+.display,.metric,.tile b{font-weight:700}
+.cover-title{line-height:.83}
+.banter{font-size:clamp(15px,2vw,20px);font-weight:650;line-height:1.38;max-width:490px;margin:7px 0 0;text-wrap:balance;animation:softReveal .55s .45s both;color:var(--cream)}
+.story-focus .stat-label{line-height:.86}
+.rank-scene,.final-scene{align-self:flex-start;margin-top:clamp(9px,3vh,34px);gap:7px}
+.rank-badge{width:clamp(91px,15vh,146px);height:auto;display:block;margin:1px auto;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) .08s both;filter:drop-shadow(0 5px 11px #061d1e57)}
+.rank-title{font-size:clamp(60px,min(13vw,12vh),135px);line-height:.85;letter-spacing:-.035em;margin:1px 0;max-width:100%;animation:rise .68s cubic-bezier(.17,.9,.2,1.15) .16s both}
+.rank-scene .metric{font-size:clamp(93px,min(20vw,19vh),182px);margin-top:6px;animation-delay:.28s}
+.rank-scene .stat-label{font-size:clamp(39px,7vw,87px);line-height:.86;margin:0;animation-delay:.38s}
+.final-scene .rank-badge{width:clamp(78px,12vh,120px)}
+.final-scene .rank-title{font-size:clamp(54px,min(10vw,9.8vh),112px);line-height:.85}
+.final-scene .summary{margin-top:4px;max-width:580px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.final-scene .tile{min-height:clamp(60px,8vh,80px);padding:8px}
+.final-scene .tile b{font-size:clamp(29px,5.4vw,45px)}
+.final-scene .tile span{font-size:11px;line-height:1.2}
+.final-scene .banter{margin:0}
+.final-scene .share{display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 0}
+.final-scene .share .primary{padding:13px 18px;min-height:43px;white-space:normal}
+.final-scene .share-secondary{background:#183d4ac9;color:var(--cream);border:1px solid #e7ffd76b}
+.share-status{font-size:11px;margin:0;min-height:14px;color:var(--cream);line-height:1.35}
+.share-status:empty{display:none}
+.map-screen .banter,.activities-screen .banter{font-size:clamp(13px,1.9vw,17px);margin:0}
+.map-screen .legend{font-size:12px;line-height:1.3;text-wrap:balance}
+.map-list .map-item span:first-child{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .rank-scene,.final-scene{margin-top:clamp(8px,2.6vh,27px)}
+ .rank-badge{width:clamp(91px,15vh,132px)}
+ .rank-title{font-size:clamp(55px,14.2vw,89px)}
+ .rank-scene .metric{font-size:clamp(98px,29vw,152px)}
+ .rank-scene .stat-label{font-size:clamp(38px,9.5vw,58px)}
+ .final-scene .rank-title{font-size:clamp(53px,12.5vw,79px)}
+ .final-scene .rank-badge{width:clamp(76px,11vh,108px)}
+ .final-scene .share .primary{font-size:13px;padding:12px 15px}
+ .map-screen .uk-atlas{height:min(34vh,300px)}
+ .final-scene .tile{min-height:65px;padding:7px}
+ .final-scene .tile span{font-size:10px}
+}
+@media(max-height:700px){
+ .rank-scene,.final-scene{margin-top:4px;gap:4px}
+ .rank-badge{width:clamp(68px,12vh,88px)}
+ .rank-title{font-size:clamp(43px,9.5vh,66px)}
+ .rank-scene .metric{font-size:clamp(75px,18vh,117px)}
+ .rank-scene .stat-label{font-size:clamp(33px,7.5vh,48px)}
+ .final-scene .rank-title{font-size:clamp(42px,8.8vh,63px)}
+ .final-scene .rank-badge{width:clamp(53px,10vh,73px)}
+ .final-scene .tile{min-height:48px;padding:4px}
+ .final-scene .tile b{font-size:25px}
+ .final-scene .share .primary{min-height:37px;padding:8px 12px}
+ .final-scene .banter,.map-screen .banter,.activities-screen .banter{font-size:12px}
+ .map-screen .uk-atlas{height:min(29vh,235px)}
+ .map-screen .map-list{max-height:74px}
+ .story-focus{gap:6px}
+ .story-focus .banter{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -307,7 +362,7 @@ function renderCover(){
     let res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({email}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(12000)});
     let data=await res.json();
     if(data.status==="ok"&&profileValid(data)){input.value="";stats=data;example=false;startStory();}
-    else if(data.status==="not_found")notice.textContent="We couldn't find an approved hiking booking with that address. Try the email you used on Luma.";
+    else if(data.status==="not_found")notice.textContent="We couldn't find an approved booking with that address. Try the email you used on Luma.";
     else if(data.status==="throttled")notice.textContent="Too many attempts. Please try again in a few minutes.";
     else if(data.status==="invalid")notice.textContent="Please check the email address and try again.";
     else notice.textContent="Wrapped is temporarily unavailable. Please try again shortly.";
@@ -329,29 +384,78 @@ function drawUKMap(s){
  const list=E("div","map-list");let i=0;
  for(const g of groups.values()){const line=SVG("path",{d:"M248 325 Q"+((248+g.x)/2-9)+" "+((325+g.y)/2-12)+" "+g.x+" "+g.y,class:"map-journey"});line.style.animationDelay=(.42+i*.13)+"s";svg.append(line);const pin=SVG("circle",{cx:g.x,cy:g.y,r:5.8,class:"map-pin"});pin.style.animationDelay=(.55+i*.13)+"s";svg.append(pin);const item=E("div","map-item");item.append(E("span","",g.region),E("span","",g.count+" "+plural(g.count,"hike")));list.append(item);i++;}
  svg.append(SVG("circle",{cx:248,cy:325,r:4.3,class:"map-origin"}));const london=SVG("text",{x:255,y:320,fill:"#173d4b","font-size":"8","font-weight":"800"});london.textContent="LONDON";svg.append(london);
- layout.append(svg,list);s.append(layout);text(s,"map-help","Approximate straight-line reference, not actual travel distance.");
+ layout.append(svg,list);s.append(layout);banter(s,lineFor.map(groups.size,furthest?.km||0));text(s,"map-help","Straight-line estimate from London, not actual travel distance.");
 }
 const ACTIVITY_ICONS={"Trail running":"🏃","White water rafting":"🚣","Morning yoga":"🧘","Spa session":"♨️","High ropes course":"🌲","Via Ferrata":"🧗"};
-function drawActivities(s){text(s,"kicker","Switzerland · LAAX 2026");title(s,"YOUR ALPINE ADVENTURES");const activities=stats.laax_activities.filter(x=>Object.hasOwn(ACTIVITY_ICONS,x));const area=E("div","activity-grid");for(const a of activities){let tile=E("div","activity-card");let icon=E("div","activity-icon",ACTIVITY_ICONS[a]);icon.setAttribute("aria-hidden","true");tile.append(icon,E("span","",a));area.append(tile);}s.append(area);text(s,"map-help","Activities booked. Attendance not verified.");}
+function drawActivities(s){text(s,"kicker","Switzerland · LAAX 2026");title(s,"YOUR ALPINE ADVENTURES");const activities=stats.laax_activities.filter(x=>Object.hasOwn(ACTIVITY_ICONS,x));const area=E("div","activity-grid");for(const a of activities){let tile=E("div","activity-card");let icon=E("div","activity-icon",ACTIVITY_ICONS[a]);icon.setAttribute("aria-hidden","true");tile.append(icon,E("span","",a));area.append(tile);}s.append(area);banter(s,lineFor.laax(activities));text(s,"map-help","Activities booked. Attendance not verified.");}
+const RANKS=[
+ {title:"Trail Starter",color:"#d5ff8c",dark:"#174a37",line:"One hike is how every good adventure starts."},
+ {title:"Pathfinder",color:"#82e9ea",dark:"#164959",line:"One was good, so naturally you came back for seconds."},
+ {title:"Trail Seeker",color:"#f5db85",dark:"#594421",line:"The group chat said weekend. Your boots said trails."},
+ {title:"Trailblazer",color:"#ffae99",dark:"#642e41",line:"Your walking boots practically have a loyalty card."},
+ {title:"Summit Legend",color:"#e0ff96",dark:"#31562b",line:"At this point, you’re part of the landscape."}
+];
+const rankOf=n=>n>0?RANKS[Math.min(4,n-1)]:null;
+function poly(g,points,fill,stroke,width=3){g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}}
+function badgeArtwork(g,rank,x,y,size){
+ g.save();g.translate(x,y);g.scale(size/240,size/240);g.lineCap="round";g.lineJoin="round";const i=RANKS.indexOf(rank),a=rank.color,d=rank.dark;
+ const outlines=[[[120,10],[209,47],[216,147],[120,230],[24,147],[31,47]],[[120,9],[211,61],[211,179],[120,231],[29,179],[29,61]],null,[[120,8],[149,24],[181,23],[195,53],[222,70],[213,104],[230,132],[208,157],[203,189],[172,200],[151,228],[120,217],[89,228],[68,200],[37,189],[32,157],[10,132],[27,104],[18,70],[45,53],[59,23],[91,24]],[[120,8],[156,38],[207,30],[203,79],[230,120],[203,159],[207,210],[156,202],[120,232],[84,202],[33,210],[37,159],[10,120],[37,79],[33,30],[84,38]]];
+ if(outlines[i])poly(g,outlines[i],d,a,5);else{g.fillStyle=d;g.strokeStyle=a;g.lineWidth=5;g.beginPath();g.arc(120,120,109,0,Math.PI*2);g.fill();g.stroke();}
+ g.strokeStyle=a+"70";g.lineWidth=2;g.beginPath();g.arc(120,120,86,0,Math.PI*2);g.stroke();
+ if(i===0){poly(g,[[46,151],[101,80],[133,117],[157,91],[198,151]],a);g.strokeStyle=d;g.lineWidth=8;g.beginPath();g.moveTo(102,146);g.bezierCurveTo(153,132,64,181,143,196);g.stroke();g.strokeStyle=a;g.lineWidth=4;g.beginPath();g.moveTo(146,57);g.lineTo(146,106);g.stroke();poly(g,[[146,57],[182,68],[146,80]],a);}
+ else if(i===1){g.strokeStyle=a;g.lineWidth=5;g.beginPath();g.arc(120,119,63,0,Math.PI*2);g.stroke();poly(g,[[139,67],[129,125],[77,170],[111,113]],a);poly(g,[[139,67],[129,125],[120,120],[111,113]],"#f4f9df");for(let t=0;t<Math.PI*2;t+=Math.PI/2){g.beginPath();g.moveTo(120+Math.cos(t)*70,119+Math.sin(t)*70);g.lineTo(120+Math.cos(t)*77,119+Math.sin(t)*77);g.stroke();}}
+ else if(i===2){poly(g,[[48,112],[73,79],[100,79],[110,114],[130,114],[140,79],[167,79],[192,112],[201,157],[39,157]],a);for(const q of [79,161]){g.fillStyle=d;g.beginPath();g.arc(q,151,31,0,Math.PI*2);g.fill();g.strokeStyle=a;g.lineWidth=6;g.stroke();g.fillStyle="#f3f4cc";g.beginPath();g.arc(q-9,141,7,0,Math.PI*2);g.fill();}g.strokeStyle=a;g.lineWidth=5;g.beginPath();g.moveTo(48,64);g.lineTo(88,44);g.lineTo(116,65);g.lineTo(146,43);g.lineTo(190,66);g.stroke();}
+ else if(i===3){g.beginPath();g.moveTo(120,43);g.bezierCurveTo(166,89,97,89,164,123);g.bezierCurveTo(200,182,144,193,119,196);g.bezierCurveTo(64,192,43,151,83,108);g.bezierCurveTo(89,132,105,110,120,43);g.fillStyle=a;g.fill();g.beginPath();g.moveTo(121,114);g.bezierCurveTo(148,144,150,172,122,180);g.bezierCurveTo(91,178,99,149,121,114);g.fillStyle=d;g.fill();}
+ else{poly(g,[[40,164],[88,92],[112,119],[151,65],[201,164]],a);poly(g,[[135,88],[151,65],[167,92],[154,86],[147,98]],"#f7ffdb");g.strokeStyle=a;g.lineWidth=5;g.beginPath();g.moveTo(151,64);g.lineTo(151,43);g.stroke();poly(g,[[151,43],[186,50],[151,62]],a);for(let j=0;j<3;j++){g.fillStyle=a;g.beginPath();g.arc(97+j*23,183,4,0,Math.PI*2);g.fill();}}
+ g.restore();
+}
+function addBadge(s,rank){if(!rank)return;const c=E("canvas","rank-badge");c.width=c.height=360;c.setAttribute("role","img");c.setAttribute("aria-label",rank.title+" achievement badge");badgeArtwork(c.getContext("2d"),rank,0,0,360);s.append(c);}
+function banter(s,line){if(line)text(s,"banter",line);}
+const lineFor={
+ distance:n=>n>=100?"A hundred kilometres and counting. Your boots deserve annual leave.":n>=42.2?"More than a marathon of mapped trails. No medal required.":n>=21.1?"A half marathon’s worth of trails, without the race bib.":n>=10?"Double digits. The scenic route was worth it.":"Every kilometre is a reason to get outside again.",
+ ascent:n=>n>=2500?"Your calves have been putting in serious overtime.":n>=1000?"A whole vertical kilometre, with views included.":n>=400?"The hills definitely knew you were coming.":"A little uphill goes a long way.",
+ night:n=>n>=3?"The trail looks different after dark. You know the drill.":n===2?"Once was enough to make you come back after dark.":"Headtorch on. Nightlife, but make it outdoors.",
+ longest:n=>n>=20?"That was a proper day out, and then some.":n>=15?"That route earned you a proper post-hike meal.":n>=8?"A solid day of putting one boot in front of the other.":"Shorter doesn’t mean less memorable.",
+ time:n=>n>=24?"A full day’s worth of trail time. Time well spent.":n>=12?"Half a day or more out on the trails. Not bad at all.":n>=6?"A good stretch away from the group chat.":"A few hours outside can change the whole day.",
+ map:(n,km)=>km>=200?"The day trip turned into an expedition.":n>=3?"New places, new faces, same muddy boots.":km>=100?"That’s a pretty committed day trip.":"Local adventures still count as adventures.",
+ laax:a=>a.length>=4?"The Alps got the full version of you.":a.includes("Via Ferrata")?"You took the scenic route all the way up.":a.includes("White water rafting")?"You did more than hike the mountains. You rode the river.":a.includes("High ropes course")?"The views hit different when you’re up in the trees.":a.includes("Trail running")?"An early run in the Alps. Worth waking up for.":a.includes("Morning yoga")?"Finding your balance, Alpine edition.":a.includes("Spa session")?"A well-earned reset in the mountains.":"What a way to spend a few days in the Alps.",
+ final:n=>n>=5?"You made the outdoors your regular thing. See you in 2027.":n>=3?"Look at the memories you made. Same time next year?":n===2?"Two adventures down. Here’s to more in 2027.":n===1?"One adventure can be the start of something bigger.":"The Alps were just the beginning."
+};
+function storyImageStats(d){const r=[[String(d.hikes_booked),d.hikes_booked===1?"HIKE BOOKED":"HIKES BOOKED"]];if(available(d.distance_km))r.push([fmt(d.distance_km)+" KM","EST. ROUTE DISTANCE"]);if(available(d.ascent_m))r.push([fmt(d.ascent_m)+" M","EST. ELEVATION GAIN"]);if(available(d.duration_minutes))r.push([fmt(Math.round(d.duration_minutes/6)/10)+" HRS","EST. ROUTE TIME"]);if(d.night_hikes>0)r.push([String(d.night_hikes),"NIGHT HIKES BOOKED"]);if(Array.isArray(d.laax_activities)&&d.laax_activities.length)r.push([String(d.laax_activities.length),"LAAX ACTIVITIES"]);return r.slice(0,6);}
+function storyBackdrop(g,W,H){const t=themes[9],r=rand(76126),grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,t[0]);grad.addColorStop(.68,t[1]);grad.addColorStop(1,t[6]);g.fillStyle=grad;g.fillRect(0,0,W,H);g.fillStyle=t[2];g.beginPath();g.arc(W*.75,H*.80,W*.18,0,Math.PI*2);g.fill();for(let j=0;j<4;j++){g.beginPath();g.moveTo(0,H);let last=H*(.82+j*.045);for(let i=0;i<=32;i++){const x=W*i/32;let y=H*(.85+j*.05)-r()*H*.092;y=y*.7+last*.3;g.lineTo(x,y);last=y;}g.lineTo(W,H);g.closePath();g.fillStyle=t[3+j];g.fill();}for(let i=0;i<16000;i++){g.fillStyle=r()>.5?"rgba(255,255,255,.035)":"rgba(0,0,0,.035)";g.fillRect(r()*W,r()*H,2,2);}}
+function rounded(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+async function createStoryImage(data,isExample){
+ try{await Promise.race([Promise.all([document.fonts.load('700 130px "Barlow Condensed"'),document.fonts.load('700 30px "DM Sans"')]),new Promise(resolve=>setTimeout(resolve,1800))]);}catch{}
+ const c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d"),rank=rankOf(data.hikes_booked),accent=rank?.color||"#d9ff83",ink="#f1ffcf";storyBackdrop(g,1080,1920);g.textAlign="center";g.textBaseline="middle";
+ const display=(str,x,y,max,size,color=ink)=>{do{g.font='700 '+size+'px "Barlow Condensed", Impact, sans-serif';if(g.measureText(str).width<=max||size<=35)break;size-=3;}while(true);g.fillStyle=color;g.fillText(str,x,y);};
+ const small=(str,x,y,size,color=ink)=>{g.font='700 '+size+'px "DM Sans", Arial, sans-serif';g.fillStyle=color;g.fillText(str,x,y);};
+ g.save();g.translate(88,78);g.scale(2.1,2.1);poly(g,[[0,28],[16,2],[20,9],[9,28]],ink);poly(g,[[13,28],[28,3],[44,28],[34,28],[28,17],[22,28]],ink);g.restore();
+ g.textAlign="left";small("EXP SCTY",200,112,46);g.textAlign="right";small("2026 WRAPPED",992,112,28);g.textAlign="center";
+ if(rank)badgeArtwork(g,rank,385,200,310);else display("LAAX",540,365,900,150,accent);
+ display(rank?rank.title.toUpperCase():"ALPINE ADVENTURES",540,610,934,142,accent);
+ const rows=storyImageStats(data),w=440,ht=202,gap=28,top=725;
+ for(let i=0;i<rows.length;i++){const row=Math.floor(i/2),col=i%2,x=rows.length%2&&i===rows.length-1?320:86+col*(w+gap),y=top+row*(ht+gap);rounded(g,x,y,w,ht,30);g.fillStyle="#183944ea";g.fill();g.strokeStyle="#f1ffcf55";g.lineWidth=2;g.stroke();display(rows[i][0],x+w/2,y+78,w-40,89);small(rows[i][1],x+w/2,y+155,24,accent);}
+ const y=Math.max(1470,top+Math.ceil(rows.length/2)*(ht+gap)+36),words=lineFor.final(data.hikes_booked).split(" ");let lines=[],cur="";g.font='700 35px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>880){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);lines.forEach((l,i)=>small(l,540,y-40+i*45,35));
+ small(isExample?"EXAMPLE · FICTIONAL DATA":"BOOKING-BASED ESTIMATES · ATTENDANCE NOT VERIFIED",540,1765,23);display("SEE YOU OUT THERE",540,1832,920,63,ink);
+ return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Image export failed")),"image/png"));
+}
+function setupShare(s){
+ const data=stats,isExample=example,share=E("div","share"),btn=E("button","primary","Share Story"),dl=E("button","primary share-secondary","Download image"),again=E("button","primary share-secondary","Start again"),notice=E("p","share-status","");btn.type=dl.type=again.type="button";btn.disabled=dl.disabled=true;notice.setAttribute("aria-live","polite");share.append(btn,dl,again);s.append(share,notice);let blob=null,file=null;
+ createStoryImage(data,isExample).then(b=>{if(!s.isConnected)return;blob=b;file=new File([b],"EXP-Your-Wrapped-2026.png",{type:"image/png"});btn.disabled=dl.disabled=false;if(!navigator.canShare?.({files:[file]}))btn.textContent="Share image";}).catch(()=>{if(s.isConnected)notice.textContent="Couldn’t create the image. Try starting again.";});
+ function download(){if(!blob)return;const url=URL.createObjectURL(blob),a=E("a","");a.href=url;a.download="EXP-Your-Wrapped-2026.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notice.textContent="Story image ready to save.";}
+ dl.addEventListener("click",download);btn.addEventListener("click",async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:"My EXP SCTY Wrapped",files:[file]});}else{download();notice.textContent="Image ready to save and share to Instagram Stories.";}}catch(err){if(err?.name!=="AbortError"){download();notice.textContent="Native sharing was unavailable. Save the image instead.";}}});again.addEventListener("click",reset);
+}
 function startStory(){
- slides=[];
- const add=(theme,draw)=>slides.push({theme,draw});
- const count=stats.hikes_booked;
- const routes=(count,total)=>count+" of "+total+" "+plural(total,"booked route")+" mapped";
- if(count>0)add(1,()=>{const s=putScene();hero(s,example?"Example profile · fictional data":"Your year on foot",fmt(count),"",plural(count,"HIKE","HIKES")+" BOOKED");});
- if(count>0&&available(stats.distance_km))add(2,()=>{const s=putScene();hero(s,"Estimated distance",fmt(stats.distance_km),"km","ON THE TRAIL",routes(stats.routes_with_distance,count));});
- if(count>0&&available(stats.ascent_m))add(3,()=>{const s=putScene();hero(s,"Estimated elevation gain",fmt(stats.ascent_m),"m","UP WE WENT",routes(stats.routes_with_ascent,count));});
- if(stats.night_hikes>0)add(4,()=>{const s=putScene();hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES")+" BOOKED");});
- if(count>0&&available(stats.longest_hike_km))add(5,()=>{const s=putScene();text(s,"kicker","Longest mapped hike");title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");});
- if(count>0&&available(stats.duration_minutes))add(6,()=>{const s=putScene();let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Estimated route time",fmt(hrs),"hrs","ON THE TRAIL",routes(stats.routes_with_duration,count));});
+ slides=[];const add=(theme,draw)=>slides.push({theme,draw});const count=stats.hikes_booked,rank=rankOf(count),routes=(n,total)=>n+" of "+total+" "+plural(total,"booked route")+" mapped";
+ if(count>0)add(1,()=>{const s=putScene("rank-scene");text(s,"kicker",example?"Example profile · fictional data":"Your title for 2026");addBadge(s,rank);title(s,rank.title,"rank-title");metric(s,fmt(count),"");title(s,plural(count,"HIKE","HIKES")+" BOOKED");banter(s,rank.line);});
+ if(count>0&&available(stats.distance_km))add(2,()=>{const s=putScene();hero(s,"Estimated distance",fmt(stats.distance_km),"km","ON THE TRAIL",null,routes(stats.routes_with_distance,count));banter(s,lineFor.distance(stats.distance_km));});
+ if(count>0&&available(stats.ascent_m))add(3,()=>{const s=putScene();hero(s,"Estimated elevation gain",fmt(stats.ascent_m),"m","UP WE WENT",null,routes(stats.routes_with_ascent,count));banter(s,lineFor.ascent(stats.ascent_m));});
+ if(stats.night_hikes>0)add(4,()=>{const s=putScene();hero(s,"After dark",fmt(stats.night_hikes),"",plural(stats.night_hikes,"NIGHT HIKE","NIGHT HIKES")+" BOOKED");banter(s,lineFor.night(stats.night_hikes));});
+ if(count>0&&available(stats.longest_hike_km))add(5,()=>{const s=putScene();text(s,"kicker","Longest mapped hike");title(s,cleanEvent(stats.longest_hike_name),"longest");metric(s,fmt(stats.longest_hike_km),"km");banter(s,lineFor.longest(stats.longest_hike_km));});
+ if(count>0&&available(stats.duration_minutes))add(6,()=>{const s=putScene();let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Estimated route time",fmt(hrs),"hrs","ON THE TRAIL",null,routes(stats.routes_with_duration,count));banter(s,lineFor.time(hrs));});
  if(Array.isArray(stats.uk_destinations)&&stats.uk_destinations.some(x=>Object.hasOwn(DESTINATIONS,x.name)))add(7,()=>{drawUKMap(putScene("map-screen"));});
  if(Array.isArray(stats.laax_activities)&&stats.laax_activities.some(x=>Object.hasOwn(ACTIVITY_ICONS,x)))add(8,()=>{drawActivities(putScene("activities-screen"));});
- add(9,()=>{const s=putScene();text(s,"kicker",example?"Example profile · fictional data":"That's your year");title(s,"SEE YOU OUT THERE");const grid=E("div","summary");
- const summary=[[stats.hikes_booked,"Hikes booked"]];if(available(stats.distance_km))summary.push([fmt(stats.distance_km)+" km","Estimated route distance"]);if(available(stats.ascent_m))summary.push([fmt(stats.ascent_m)+" m","Estimated ascent"]);if(Array.isArray(stats.laax_activities)&&stats.laax_activities.length)summary.push([stats.laax_activities.length,"LAAX activities booked"]);if(stats.ticket_places>0)summary.push([stats.ticket_places,"Approved hike places"]);
- for(const [v,l] of summary){let tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);text(s,"map-help","Based on bookings, not verified attendance.");
- const share=E("div","share");let btn=E("button","primary","Share my summary");btn.type="button";btn.addEventListener("click",async()=>{let message="My EXP SCTY 2026 Wrapped: "+stats.hikes_booked+" "+plural(stats.hikes_booked,"hike")+" booked"+(available(stats.distance_km)?", an estimated "+fmt(stats.distance_km)+" km of mapped routes":"")+". See you out there in 2027!";try{if(navigator.share){await navigator.share({title:"EXP SCTY Your Wrapped",text:message,url:location.origin+location.pathname});}else if(navigator.clipboard){await navigator.clipboard.writeText(message+" "+location.origin+location.pathname);btn.textContent="Copied!";}}catch{}});
- let again=E("button","primary","Start again");again.type="button";again.addEventListener("click",reset);share.append(btn,again);s.append(share);
- });page=1;render();
+ add(9,()=>{const s=putScene("final-scene");text(s,"kicker",example?"Example profile · fictional data":"Your 2026 Wrapped");addBadge(s,rank);title(s,rank?rank.title:"ALPINE ADVENTURES","rank-title");const grid=E("div","summary");for(const [v,l] of storyImageStats(stats)){let tile=E("div","tile");tile.append(E("b","",v),E("span","",l));grid.append(tile);}s.append(grid);banter(s,lineFor.final(count));text(s,"map-help","Booking-based estimates. Attendance not verified.");setupShare(s);});page=1;render();
 }
 function reset(){stats=null;slides=[];page=0;example=false;render();}
 function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
