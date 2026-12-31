@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-og4QgJXtotFNBu5pJhsamE5JWPBKVNXhu3YrLzMq8p4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-2mneaWqelyA4it6RR189P1Fq2MLiFm4XqSkYmUJE4Ok='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -535,7 +535,7 @@ function drawJourney(n,width,height){
  const start=performance.now(),still=matchMedia("(prefers-reduced-motion: reduce)").matches;let last=-100;
  function frame(now){
  if(!still && n!==7 && (n>2 || now-start<3200))landscapeFrame=requestAnimationFrame(frame);
- if(now-last<50 && !(n<3 && now-start>=3200))return;last=now;
+ if(now-last<(n<3?16:50) && !(n<3 && now-start>=3200))return;last=now;
  const t=still?5:(now-start)/1000;
  const c=ctx,R=rand(333),[sky,haze,sun,a,b,d,e]=themes[n],night=n===4;
  c.save();c.fillStyle=night?'#081936':sky;c.fillRect(0,0,width,height);
@@ -607,21 +607,28 @@ function drawJourney(n,width,height){
  }else if(n!==3){
  let u=n===6?(1-Math.cos(t*.33))/2:.5
  if(n===7)for(let i=0;i<27;i++){c.beginPath();c.ellipse(260,472,90+10*i,110+14*i,.65,0,7);c.strokeStyle='#efffae26';c.stroke()}
- if(n!==7)disk(61+268*u,565-25*Math.sin(Math.PI*u),63,n===6?"#ffdba0":sun)
+ // Stagger the ridges back to front, keeping the trail attached to the foreground.
+ const rise=duration=>n<=2 ? 400*Math.pow(Math.max(0,1-t/duration),3) : 0;
+ const layer=(duration,...args)=>{
+  c.save();c.translate(0,rise(duration));ridge(...args);c.restore();
+ };
+ if(n!==7)disk(61+268*u,565-25*Math.sin(Math.PI*u)+rise(1.25),63,n===6?"#ffdba0":sun)
  if(n===7){c.save();c.translate(0,147)}
- ridge([[0,520],[86,559],[149,527],[214,622],[328,504],[390,535]],a)
- ridge([[0,557],[66,547],[158,620],[220,642],[304,599],[390,543]],b,21)
- ridge([[0,600],[102,628],[168,666],[249,645],[390,576]],d,38)
- ridge([[0,629],[94,680],[253,703],[390,640]],e,85)
+ layer(.58,[[0,520],[86,559],[149,527],[214,622],[328,504],[390,535]],a)
+ layer(.72,[[0,557],[66,547],[158,620],[220,642],[304,599],[390,543]],b,21)
+ layer(.86,[[0,600],[102,628],[168,666],[249,645],[390,576]],d,38)
+ layer(1,[[0,629],[94,680],[253,703],[390,640]],e,85)
  if(n===7)c.restore()
  if(n===2||n===1){
+ c.save();c.translate(0,rise(1));
  const trail='M207 614C280 628 81 639 167 660S359 693 220 723S65 783 184 855'
- c.lineCap='round';line(trail,d,18);c.save();c.setLineDash([650,650]);c.lineDashOffset=650*(1-Math.min(1,t/3));line(trail,sun,6);c.restore()
+ c.lineCap='round';line(trail,d,18);c.save();c.setLineDash([650,650]);c.lineDashOffset=650*(1-Math.min(1,Math.max(0,t-.45)/2.55));line(trail,sun,6);c.restore()
  if(n===1){local(99);
  line('M99 727L98 536','#241f29',13)
  for(let i=0;i<2;i++){c.save();c.translate(99,550+i*37);c.rotate(i?.06:-.09);if(i)c.scale(-1,1);path('M-32 0H84L100 15L84 30H-32Z',i?'#f8ce83':'#ddff92');if(i)c.scale(-1,1);c.fillStyle='#18352b';c.font='700 17px "Barlow Condensed"';c.textAlign='center';c.fillText(i?'EXP SCTY':'TRAILHEAD',i?-26:25,21);c.restore()}
  }}
  if(n===1)c.restore();
+ if(n<=2)c.restore();
  if(n===6){for(let i=0;i<4;i++){let x=42+i*87,y=703+18*Math.sin(i);path('M'+x+' '+y+'l'+((.5-u)*260)+' 90h42Z','#20152a88');tree(x,y,57+R()*65,e)}}
  }else{
  disk(142,559,88,sun)
