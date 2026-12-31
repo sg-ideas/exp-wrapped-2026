@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-rMCYY44WQEEbqQutENDMVFclD30XlzqyAhm3seXg4K4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-b+GfGqsiFkVViT0NmMZZLKV6FqG63eRGz1NZ+9UMFfA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -356,6 +356,9 @@ html,body{font-family:var(--body)}
 .final-scene .tile:has(.step-count){padding-block:3px}
 .final-scene .tile:has(.step-count) b{font-size:clamp(22px,3.6vh,36px)}
 @media(max-width:360px){.final-scene .tile:has(.step-count) span{font-size:9px;letter-spacing:0}.final-scene .tile:has(.step-count){padding-inline:2px}}
+#sound{margin-left:auto;margin-right:9px}
+#sound svg{width:22px;height:22px}
+#sound[aria-pressed=false] .wave,#sound[aria-pressed=true] .muted{display:none}
 </style>
 </head>
 <body>
@@ -363,7 +366,7 @@ html,body{font-family:var(--body)}
 <canvas id="landscape" aria-hidden="true"></canvas>
 <header>
 <div id="progress" class="progress" aria-label="Story progress"></div>
-<div class="brand-row"><div class="brand"><svg aria-hidden="true" width="41" height="30" viewBox="0 0 44 30" fill="currentColor"><path d="M0 28 16 2 20 9 9 28ZM13 28 28 3 44 28H34L28 17 22 28Z"/></svg>EXP SCTY</div><button class="icon-btn" id="restart" type="button" aria-label="Restart Wrapped" title="Restart"><svg aria-hidden="true" width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+<div class="brand-row"><div class="brand"><svg aria-hidden="true" width="41" height="30" viewBox="0 0 44 30" fill="currentColor"><path d="M0 28 16 2 20 9 9 28ZM13 28 28 3 44 28H34L28 17 22 28Z"/></svg>EXP SCTY</div><button id="sound" class="icon-btn" type="button" aria-label="Nature sounds" aria-pressed="false" title="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="muted" d="M16 10L21 15M21 10L16 15"/><path class="wave" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button><button class="icon-btn" id="restart" type="button" aria-label="Restart Wrapped" title="Restart"><svg aria-hidden="true" width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
 </header>
 <main id="main"></main>
 <div class="tap-area left" id="leftTap" hidden aria-hidden="true"></div>
@@ -375,6 +378,20 @@ html,body{font-family:var(--body)}
 const ENDPOINT="https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup";
 const PUBLIC_KEY="sb_publishable_PUja-hcxU-y8fMmazEsGmw_t6q5TgWx";
 const $=id=>document.getElementById(id);
+const sound=$("sound"),woods=new Audio();
+woods.preload="none";
+woods.loop=true;
+woods.volume=0.45;
+function natureSound(on){
+ sound.setAttribute("aria-pressed",String(on));
+ sound.title=on?"Turn sound off":"Turn sound on";
+ if(!on){woods.pause();return;}
+ if(!woods.src)woods.src="./woodland.mp3";
+ woods.play().catch(err=>{if(err.name!=="AbortError")natureSound(false);});
+}
+sound.addEventListener("click",()=>natureSound(sound.getAttribute("aria-pressed")!=="true"));
+window.addEventListener("pagehide",()=>natureSound(false));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)natureSound(false);});
 const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:1});
 const plural=(n,one,many=one+"s")=>n===1?one:many;
 let activeLookup=null;
