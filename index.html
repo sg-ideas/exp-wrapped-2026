@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-b+GfGqsiFkVViT0NmMZZLKV6FqG63eRGz1NZ+9UMFfA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-D72DkuTG18bxGvo9kWsrWg4uYohY9Jw3fRzVlqxODf4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -359,6 +359,16 @@ html,body{font-family:var(--body)}
 #sound{margin-left:auto;margin-right:9px}
 #sound svg{width:22px;height:22px}
 #sound[aria-pressed=false] .wave,#sound[aria-pressed=true] .muted{display:none}
+@media(max-height:740px),(min-width:700px){
+ .scene.steps{margin-top:1vh;gap:4px}
+ .scene.steps .metric{font-size:min(21vw,16vh,150px)}
+ .scene.steps .stat-label{font-size:min(11vw,9vh)}
+ .scene.steps .note,.scene.steps .banter{margin-top:4px;font-size:clamp(14px,2vh,18px)}
+}
+@media(max-height:540px){
+ .scene.steps{margin:0;gap:2px;background:none}
+ .scene.steps .note,.scene.steps .banter{margin:0;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -411,15 +421,102 @@ const themes=[
  ["#183f54","#458b99","#c4fff0","#71b1ae","#48838e","#2a5c70","#153e50",false],
  ["#715424","#b89443","#fff2b4","#d1b45c","#a2873c","#70582b","#46351d",false],
  ["#1d3e56","#67999e","#d4f8db","#87b8ad","#4e8e8a","#346d72","#244757",false],
- ["#402052","#ad4871","#ffda91","#ec897b","#bf5169","#73365a","#361e43",false]
+ ["#382049","#ff9864","#ffe69f","#ef825f","#b94f60","#703158","#291633",false]
 ];
 let grain=null;
 function noisePattern(){if(grain)return grain;let c=document.createElement("canvas");c.width=c.height=180;let g=c.getContext("2d");let data=g.createImageData(180,180),r=rand(7769);for(let i=0;i<data.data.length;i+=4){let v=Math.floor(r()*255);data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=26;}g.putImageData(data,0,0);grain=ctx.createPattern(c,"repeat");return grain;}
+// The bridge uses a 390 x 844 design grid. Keep the walkers and sun
+// proportional while letting the ridges fill wider viewports.
+function drawCrossing(w,h){
+ const c=ctx,[sky,haze,sun,a,b,d,e]=themes[10],ink="#21152e";
+ const copy=document.querySelector(".steps .banter");
+ const bottom=copy ? copy.offsetTop+copy.offsetHeight+main.offsetTop : h*.47;
+ const sx=w/390, sy=Math.min(h/844,Math.max(h/1400,(h-bottom-16)/404));
+ const floor=x=>643-38*((x-195)/152)**2;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const start=performance.now();
+ let last=-100,backdrop,R;
+ const path=(v,col)=>{c.fillStyle=col;c.fill(new Path2D(v))},disk=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()},line=(v,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke(new Path2D(v))};
+ const tree=(x,y,h,col)=>{for(let i=0;i<5;i++){let top=y-h+h*i*.155,w=h*(.058+i*.022)*Math.min(1,1.3*sy/sx);path('M'+x+' '+top+'l'+w+' '+h*.4+'h'+(-2*w)+'Z',col)}};
+ function ridge(pts,col,trees=0){
+ let q=[];function rec(x,y,X,Y){if(X-x<2){q.push([x,y]);return}let m=(x+X)/2,h=(y+Y)/2+(R()-.5)*(X-x)*.2;rec(x,y,m,h);rec(m,h,X,Y)}
+ for(let i=1;i<pts.length;i++)rec(...pts[i-1],...pts[i]);
+ path('M0 850L'+q.map(p=>p.join(' ')).join('L')+'L390 850Z',col);
+ if(trees)for(let [x,y] of q)if(R()<.45)tree(x,y+2,trees*(.1+R())*(.2+Math.abs(x-195)/190),col)
+ }
+ function paint(t){
+ R=rand(333);
+ const rise=k=>Math.pow(1-Math.min(1,t/k),3);
+ const layer=(k,fn)=>{c.save();c.translate(0,250*rise(k));fn();c.restore()};
+ const g=c.createLinearGradient(0,h*.12,0,h-179*sy);
+ g.addColorStop(0,sky);g.addColorStop(.5,"#7b345c");g.addColorStop(1,haze);
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.save();c.translate(0,h-844*sy);c.scale(sx,sy);
+ c.save();c.translate(210,0);c.scale(sy/sx,1);disk(0,569+145*rise(1.25),88,sun);c.restore()
+ layer(.64,()=>ridge([[0,496],[57,549],[98,527],[164,585],[207,603],[297,535],[316,548],[390,471]],a))
+ layer(.83,()=>ridge([[0,562],[72,595],[105,574],[172,625],[218,638],[306,589],[390,538]],b,22))
+ layer(1,()=>ridge([[0,595],[76,651],[137,665],[229,712],[275,681],[328,664],[390,593]],d,42))
+ layer(1.2,()=>{
+ ridge([[0,638],[86,711],[168,762],[237,796],[310,713],[390,649]],e,60)
+
+ const cable=(off,w)=>line('M43 '+(605-off)+'Q195 '+(681-off)+' 347 '+(605-off),ink,w)
+ cable(0,5);cable(14,1.3)
+ for(let x=43;x<=347;x+=12)line('M'+x+' '+floor(x)+'v-14',ink,.8)
+ for(let x of [43,347])line('M'+x+' 613V573',ink,5)
+ path('M0 577L49 604L59 633L53 664L91 705L116 754L184 788L238 780L308 718L330 651L341 605L390 580V850H0Z',ink)
+ for(let j=0;j<2;j++)for(let i=0;i<10;i++){let x=R()*39;tree(j?390-x:x,615,40+R()*110,ink)}
+ })
+ c.save();c.globalAlpha=.9;c.fillStyle=noisePattern();c.fillRect(0,0,390,844);c.restore()
+
+ c.restore();
+ }
+ function frame(now){
+ const t=reduced?5:Math.max(0,(now-start)/1000);
+ if(!reduced)landscapeFrame=requestAnimationFrame(frame);
+ if(now-last<32)return;
+ last=now;
+ // Cache the settled ridges and bridge beneath the birds and hikers.
+ if(backdrop){
+   c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(backdrop,0,0);c.restore();
+ }else{
+   paint(t);
+   if(t>=1.25&&!reduced){
+    backdrop=document.createElement("canvas");
+    backdrop.width=canvas.width;backdrop.height=canvas.height;
+    backdrop.getContext("2d").drawImage(canvas,0,0);
+   }
+ }
+ for(let i=0;i<5;i++){
+  const x=42+i*18+32*Math.sin(t*.19),y=463+14*Math.sin(i*5+t*.35);
+  const wing=3+1.5*Math.sin(t*3+i);
+  c.save();c.translate(x*sx,h+(y-844)*sy);c.scale(sy,sy);
+  line("M0 0q4 -1 8 "+wing+"q4 "+(-wing-1)+" 8 "+(-wing),e,1.35);
+  c.restore();
+ }
+ c.save();c.translate(0,h-844*sy+250*Math.pow(Math.max(0,1-t/1.2),3));c.scale(sx,sy);
+ for(let i=0;i<3;i++){
+ let x=43+((t*19*sy/sx+i*38*sy/sx+95)%304),phase=t*5.65+i*2.2,sz=[.96,.87,1.06][i];
+ c.save();c.globalAlpha=Math.min(1,(x-43)/9,(347-x)/9);c.translate(x,floor(x)-1);c.scale(sz*sy/sx,sz);c.lineCap='round'
+ let hip=-16-Math.cos(phase*2)*.65
+ for(let j of [-1,1]){
+ let foot=5*j*Math.cos(phase),lift=Math.max(0,-j*Math.sin(phase))*4
+ line('M0 '+hip+'L'+(foot*.45+lift)+' '+(-8-lift)+'L'+foot+' '+(-lift-1)+'h2',ink,3.3)
+ line('M1 '+(hip-11)+'l'+(-foot*.55)+' 6l'+(2-foot*.55)+' 5',ink,2.6)
+ }
+ line('M0 '+hip+'l2 -12',ink,8);disk(3,hip-17,4.1,ink);line('M2 '+(hip-18)+'h7',ink,1.5)
+ line('M-5 '+(hip-4)+'l1 -9',ink,6);line('M-6 '+(hip-13)+'h4',['#ffb45e','#f8ebb1','#fb775f'][i],2.5);c.restore()
+ }
+
+ c.restore();
+ }
+ frame(start);
+}
 let landscapeFrame;
 function landscape(){
  cancelAnimationFrame(landscapeFrame);
  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ if(sceneTheme===10)return drawCrossing(w,h);
  // Adapted from Community Wrapped. Lower the valley for text-heavy scenes.
  const c=ctx,n=sceneTheme,colors=themes[n].slice(0,7),night=themes[n][7];
  const offset=n===0 ? 0 : n>=7 ? .64 : h<500 ? .56 : w<h && h>700 ? .10 : n===1 ? .39 : .32;
@@ -650,7 +747,7 @@ window.addEventListener("pagehide",()=>{
 });
 function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
 function render(){
- sceneTheme=page===0?0:slides[page-1].theme;$("stage").dataset.theme=String(sceneTheme);landscape();
+ sceneTheme=page===0?0:slides[page-1].theme;$("stage").dataset.theme=String(sceneTheme);
  const total=page===0?11:slides.length+1;
  $("progress").replaceChildren(...Array.from({length:total},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
  $("pageNumber").hidden=page===0;
@@ -659,6 +756,7 @@ function render(){
  $("next").hidden=page===0||page===slides.length;
  $("leftTap").hidden=page===0;$("rightTap").hidden=page===0;
  if(page===0)renderCover();else if(slides[page-1])slides[page-1].draw();
+ landscape();
 }
 $("restart").addEventListener("click",reset);$("previous").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
 // On short screens the scrollable main panel sits above the tap zones.
