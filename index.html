@@ -441,16 +441,20 @@ function rounded(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+
 async function createStoryImage(data,isExample){
  try{await Promise.race([Promise.all([document.fonts.load('700 130px "Barlow Condensed"'),document.fonts.load('700 30px "DM Sans"')]),new Promise(resolve=>setTimeout(resolve,1800))]);}catch{}
  const c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d"),rank=rankOf(data.hikes_booked),accent=rank?.color||"#d9ff83",ink="#f1ffcf";storyBackdrop(g,1080,1920);g.textAlign="center";g.textBaseline="middle";
+ // Meta's conservative Stories-ad safe zone (14% top, 35% bottom, 6% sides): x=65..1015, y=269..1248.
  const display=(str,x,y,max,size,color=ink)=>{do{g.font='700 '+size+'px "Barlow Condensed", Impact, sans-serif';if(g.measureText(str).width<=max||size<=35)break;size-=3;}while(true);g.fillStyle=color;g.fillText(str,x,y);};
  const small=(str,x,y,size,color=ink)=>{g.font='700 '+size+'px "DM Sans", Arial, sans-serif';g.fillStyle=color;g.fillText(str,x,y);};
- g.save();g.translate(88,78);g.scale(2.1,2.1);poly(g,[[0,28],[16,2],[20,9],[9,28]],ink);poly(g,[[13,28],[28,3],[44,28],[34,28],[28,17],[22,28]],ink);g.restore();
- g.textAlign="left";small("EXP SCTY",200,112,46);g.textAlign="right";small("2026 WRAPPED",992,112,28);g.textAlign="center";
- if(rank)badgeArtwork(g,rank,385,200,310);else display("LAAX",540,365,900,150,accent);
- display(rank?rank.title.toUpperCase():"ALPINE ADVENTURES",540,610,934,142,accent);
- const rows=storyImageStats(data),w=440,ht=202,gap=28,top=725;
- for(let i=0;i<rows.length;i++){const row=Math.floor(i/2),col=i%2,x=rows.length%2&&i===rows.length-1?320:86+col*(w+gap),y=top+row*(ht+gap);rounded(g,x,y,w,ht,30);g.fillStyle="#183944ea";g.fill();g.strokeStyle="#f1ffcf55";g.lineWidth=2;g.stroke();display(rows[i][0],x+w/2,y+78,w-40,89);small(rows[i][1],x+w/2,y+155,24,accent);}
- const y=Math.max(1470,top+Math.ceil(rows.length/2)*(ht+gap)+36),words=lineFor.final(data.hikes_booked).split(" ");let lines=[],cur="";g.font='700 35px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>880){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);lines.forEach((l,i)=>small(l,540,y-40+i*45,35));
- small(isExample?"EXAMPLE · FICTIONAL DATA":"BOOKING-BASED ESTIMATES · ATTENDANCE NOT VERIFIED",540,1765,23);display("SEE YOU OUT THERE",540,1832,920,63,ink);
+ g.save();g.translate(90,289);g.scale(1.43,1.43);poly(g,[[0,28],[16,2],[20,9],[9,28]],ink);poly(g,[[13,28],[28,3],[44,28],[34,28],[28,17],[22,28]],ink);g.restore();
+ g.textAlign="left";small("EXP SCTY",166,309,33);g.textAlign="right";small("2026 WRAPPED",990,309,28);g.textAlign="center";
+ if(rank)badgeArtwork(g,rank,453,347,174);else display("LAAX",540,436,900,132,accent);
+ display(rank?rank.title.toUpperCase():"ALPINE ADVENTURES",540,562,918,100,accent);
+ const rows=storyImageStats(data),cols=2,w=440,ht=115,gapX=20,gapY=13,usedRows=Math.ceil(rows.length/cols),top=620+Math.round((3-usedRows)*38);
+ for(let i=0;i<rows.length;i++){const row=Math.floor(i/cols),col=i%cols,x=rows.length%cols&&i===rows.length-1?320:90+col*(w+gapX),y=top+row*(ht+gapY);rounded(g,x,y,w,ht,20);g.fillStyle="#183944f2";g.fill();g.strokeStyle="#f1ffcf55";g.lineWidth=2;g.stroke();display(rows[i][0],x+w/2,y+41,w-36,59);small(rows[i][1],x+w/2,y+87,22,accent);}
+ const words=lineFor.final(data.hikes_booked).split(" ");let lines=[],cur="";g.font='700 27px "DM Sans", sans-serif';for(const word of words){if(g.measureText((cur+" "+word).trim()).width>894){lines.push(cur);cur=word;}else cur=(cur+" "+word).trim();}if(cur)lines.push(cur);
+ const lineY=top+usedRows*(ht+gapY)+25;
+ lines.forEach((l,i)=>small(l,540,lineY+i*32,27));
+ small(isExample?"EXAMPLE · FICTIONAL DATA":"BOOKING-BASED ESTIMATES · ATTENDANCE NOT VERIFIED",540,1095,20);
+ display("SEE YOU IN 2027!",540,1142,910,63,ink);small("@EXP.SCTY",540,1204,30,ink);
  return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Image export failed")),"image/png"));
 }
 function setupShare(s){
