@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-2mneaWqelyA4it6RR189P1Fq2MLiFm4XqSkYmUJE4Ok='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-96iMTicQUeA4yftCq3/KP0inQgxqzQbgEHZWqWTmxxY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -396,20 +396,75 @@ button::before{content:"";position:absolute;inset:0;border-radius:inherit;backgr
 const ENDPOINT="https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup";
 const PUBLIC_KEY="sb_publishable_PUja-hcxU-y8fMmazEsGmw_t6q5TgWx";
 const $=id=>document.getElementById(id);
-const sound=$("sound"),woods=new Audio();
-woods.preload="none";
-woods.loop=true;
-woods.volume=0.45;
-function natureSound(on){
- sound.setAttribute("aria-pressed",String(on));
- sound.title=on?"Turn sound off":"Turn sound on";
- if(!on){woods.pause();return;}
- if(!woods.src)woods.src="./woodland.mp3";
- woods.play().catch(err=>{if(err.name!=="AbortError")natureSound(false);});
+const sound=$("sound");
+// Match themes, not page numbers: optional slides vary per profile.
+const soundscapes=["woodland","forest","trail","summit","lake","coast","meadow","stream","alps","camp","bridge"];
+const decoded=new Map();
+const voices=new Set();
+let audioContext, pendingSound, audibleTheme=null;
+function muteNature(){
+ sound.setAttribute("aria-pressed","false");
+ sound.title="Turn sound on";
+ pendingSound?.abort();
+ audibleTheme=null;
+ for(const voice of voices)voice.source.stop();
+ voices.clear();
+ if(audioContext?.state==="running")audioContext.suspend().catch(()=>{});
 }
-sound.addEventListener("click",()=>natureSound(sound.getAttribute("aria-pressed")!=="true"));
-window.addEventListener("pagehide",()=>natureSound(false));
-document.addEventListener("visibilitychange",()=>{if(document.hidden)natureSound(false);});
+async function playScene(theme){
+ if(sound.getAttribute("aria-pressed")!=="true")return;
+ pendingSound?.abort();
+ if(audibleTheme===theme)return;
+ const request=pendingSound=new AbortController();
+ const context=audioContext;
+ try{
+  let buffer=decoded.get(theme);
+  if(!buffer){
+   const url=theme===0?"./woodland.mp3":"./audio/"+soundscapes[theme]+".mp3";
+   const response=await fetch(url,{signal:request.signal,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+   if(!response.ok)throw Error("Audio unavailable");
+   buffer=await context.decodeAudioData(await response.arrayBuffer());
+   if(request.signal.aborted)return;
+   if(decoded.size>=2)decoded.delete(decoded.keys().next().value);
+   decoded.set(theme,buffer);
+  }
+  const now=context.currentTime;
+  const source=context.createBufferSource(),gain=context.createGain();
+  source.buffer=buffer;
+  source.loop=true;
+  source.connect(gain).connect(context.destination);
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(.45,now+(voices.size?1.5:.35));
+  source.start();
+  for(const old of voices){
+   if(old.fading)continue;
+   old.fading=true;
+   const level=old.gain.gain.value;
+   old.gain.gain.cancelScheduledValues(now);
+   old.gain.gain.setValueAtTime(level,now);
+   old.gain.gain.linearRampToValueAtTime(0,now+1.5);
+   old.source.stop(now+1.5);
+  }
+  const voice={source,gain,fading:false};
+  voices.add(voice);
+  source.onended=()=>{source.disconnect();gain.disconnect();voices.delete(voice);};
+  audibleTheme=theme;
+ }catch{
+  if(!request.signal.aborted)muteNature();
+ }
+}
+sound.addEventListener("click",()=>{
+ if(sound.getAttribute("aria-pressed")==="true"){muteNature();return;}
+ try{
+  audioContext??=new (window.AudioContext||window.webkitAudioContext)();
+  audioContext.resume().catch(muteNature);
+  sound.setAttribute("aria-pressed","true");
+  sound.title="Turn sound off";
+  playScene(sceneTheme);
+ }catch{muteNature();}
+});
+window.addEventListener("pagehide",muteNature);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)muteNature();});
 const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:1});
 const plural=(n,one,many=one+"s")=>n===1?one:many;
 let activeLookup=null;
@@ -884,6 +939,7 @@ window.addEventListener("pagehide",()=>{
 function step(delta){if(page===0)return;if(page+delta<1){reset();return;}if(page+delta>slides.length){return;}page+=delta;render();}
 function render(){
  sceneTheme=page===0?0:slides[page-1].theme;$("stage").dataset.theme=String(sceneTheme);
+ playScene(sceneTheme);
  const total=page===0?11:slides.length+1;
  $("progress").replaceChildren(...Array.from({length:total},(_,i)=>E("span","segment "+(i===page?"active":i<page?"past":""))));
  $("pageNumber").hidden=page===0;
