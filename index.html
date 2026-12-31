@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-C8iBGg6OXU4hbVgUzw7aiVUVXOf/+pvw+apYCObF2iw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-c0ZB7qALCMRsI07DyJhMzdBtkDFUCjHa0/BUpWIMxys='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup https://bxvfdkvilnwqbfmkzkuf.supabase.co/rest/v1/rpc/wrapped_count_2026">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -899,13 +899,17 @@ async function createStoryImage(data,isExample,closing=lineFor.final()){
  return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("Image export failed")),"image/png"));
 }
 
+function countWrapped(metric){
+ fetch("https://bxvfdkvilnwqbfmkzkuf.supabase.co/rest/v1/rpc/wrapped_count_2026",{method:"POST",headers:{apikey:PUBLIC_KEY,"Content-Type":"application/json"},body:JSON.stringify({metric}),credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+}
 function setupShare(s,closing){
  const data=stats,isExample=example,share=E("div","share"),btn=E("button","primary","Share Story"),dl=E("button","primary share-secondary","Download image"),again=E("button","primary share-secondary","Start again"),notice=E("p","share-status","");btn.type=dl.type=again.type="button";btn.disabled=dl.disabled=true;notice.setAttribute("aria-live","polite");share.append(btn,dl,again);s.append(share,notice);let blob=null,file=null;
  createStoryImage(data,isExample,closing).then(b=>{if(!s.isConnected)return;blob=b;file=new File([b],"EXP-Your-Wrapped-2026.png",{type:"image/png"});btn.disabled=dl.disabled=false;if(!navigator.canShare?.({files:[file]}))btn.textContent="Share image";}).catch(()=>{if(s.isConnected)notice.textContent="Couldn’t create the image. Try starting again.";});
  function download(){if(!blob)return;const url=URL.createObjectURL(blob),a=E("a","");a.href=url;a.download="EXP-Your-Wrapped-2026.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);notice.textContent="Story image ready to save.";}
- dl.addEventListener("click",download);btn.addEventListener("click",async()=>{if(!file)return;try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:"My EXP SCTY Wrapped",files:[file]});}else{download();notice.textContent="Image ready to save and share to Instagram Stories.";}}catch(err){if(err?.name!=="AbortError"){download();notice.textContent="Native sharing was unavailable. Save the image instead.";}}});again.addEventListener("click",reset);
+ dl.addEventListener("click",download);btn.addEventListener("click",async()=>{if(!file)return;if(!isExample)countWrapped("action2");try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:"My EXP SCTY Wrapped",files:[file]});}else{download();notice.textContent="Image ready to save and share to Instagram Stories.";}}catch(err){if(err?.name!=="AbortError"){download();notice.textContent="Native sharing was unavailable. Save the image instead.";}}});again.addEventListener("click",reset);
 }
 function startStory(){
+ let completed=false;
  const closing=lineFor.final();
  slides=[];const add=(theme,draw)=>slides.push({theme,draw});const count=stats.hikes_booked,rank=rankOf(count),routes=(n,total,label)=>Number.isInteger(n)&&n<total?label+": "+n+" of "+total+" "+plural(total,"hike","hikes"):null;
  if(count>0)add(1,()=>{const s=putScene("rank-scene");text(s,"kicker",example?"Example profile · fictional data":"Your title for 2026");addBadge(s,rank);title(s,rank.title,"rank-title");metric(s,fmt(count),"");title(s,plural(count,"HIKE","HIKES"));banter(s,rank.line);});
@@ -921,7 +925,7 @@ function startStory(){
  if(count>0&&available(stats.duration_minutes))add(6,()=>{const s=putScene();let hrs=Math.round(stats.duration_minutes/60*10)/10;hero(s,"Estimated route time",fmt(hrs),"hrs","ON THE TRAIL",null,routes(stats.routes_with_duration,count,"Time data"));banter(s,lineFor.time(hrs));});
  if(Array.isArray(stats.uk_destinations)&&stats.uk_destinations.some(x=>Object.hasOwn(DESTINATIONS,x.name)))add(7,()=>{drawUKMap(putScene("map-screen"));});
  if(Array.isArray(stats.laax_activities)&&stats.laax_activities.some(x=>Object.hasOwn(ACTIVITY_ICONS,x)))add(8,()=>{drawActivities(putScene("activities-screen"));});
- add(9,()=>{const s=putScene("final-scene");text(s,"kicker",example?"Example profile · fictional data":"Your 2026 Wrapped");addBadge(s,rank);title(s,rank?rank.title:"ALPINE ADVENTURES","rank-title");
+ add(9,()=>{if(!example&&!completed){completed=true;countWrapped("action1");}const s=putScene("final-scene");text(s,"kicker",example?"Example profile · fictional data":"Your 2026 Wrapped");addBadge(s,rank);title(s,rank?rank.title:"ALPINE ADVENTURES","rank-title");
   const grid=E("div","summary");
   const rows=storyImageStats(stats);
   for(const [value,label] of rows){
