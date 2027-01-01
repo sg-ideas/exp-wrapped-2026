@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-c0ZB7qALCMRsI07DyJhMzdBtkDFUCjHa0/BUpWIMxys='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup https://bxvfdkvilnwqbfmkzkuf.supabase.co/rest/v1/rpc/wrapped_count_2026">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-rEM0e/L4z96GWW7iErQCQHOxBGG9KQ3Xhk1yOO0f1HU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://bxvfdkvilnwqbfmkzkuf.supabase.co/functions/v1/wrapped-lookup https://bxvfdkvilnwqbfmkzkuf.supabase.co/rest/v1/rpc/wrapped_count_2026">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff5329">
 <meta name="robots" content="noindex, nofollow">
@@ -795,7 +795,7 @@ function renderCover(){
  text(s,"kicker","Your personal year exploring");
  const heading=E("h1","display cover-title");heading.append(E("span","","2026"),E("span","","WRAPPED"));s.append(heading);
  let form=E("form","lookup-card");form.setAttribute("aria-label","Find my Wrapped");form.autocomplete="off";
- let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="Your booking email";input.setAttribute("aria-label","Booking email");
+ let input=E("input","",null);input.id="email";input.name="email";input.type="email";input.required=true;input.maxLength=254;input.inputMode="email";input.autocomplete="email";input.placeholder="Your email";input.setAttribute("aria-label","Your email");
  let submit=E("button","primary","See my Wrapped");submit.type="submit";submit.append($("next").querySelector("svg").cloneNode(true));
  let notice=E("p","notice","");notice.setAttribute("role","status");notice.setAttribute("aria-live","polite");
  form.append(input,submit,notice);s.append(form);
